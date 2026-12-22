@@ -41,8 +41,8 @@ export const projects = [
   },
   {
     title: "Document Tracking System", tag: "undergraduate thesis",
-    desc: "Moves each document through fixed approval steps with a history of who did what. Forms, search, QR-coded routing sheets, reports, user roles, OTP login, and an audit trail. Built for BJMP.",
-    stack: ["PHP", "MySQL", "jQuery", "Bootstrap"],
+    desc: "Secure document tracking and routing system with PDF annotation, digital signatures, QR-based tracking, and OTP authentication.",
+    stack: ["PHP", "MySQL", "JavaScript", "jQuery", "Bootstrap", "LESS", "PDF.js", "TCPDF", "PHPMailer"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/DTS" }],
   },
   {
@@ -54,7 +54,7 @@ export const projects = [
   {
     title: "Chatsky", tag: "real time",
     desc: "Anonymous real-time chat with live messaging, reply context, and image sharing.",
-    stack: ["Next.js", "NestJS", "Socket.IO", "PostgreSQL", "TypeORM", "Framer Motion"],
+    stack: ["Next.js", "NestJS", "Socket.IO", "PostgreSQL", "TypeORM", "Tailwind CSS", "Framer Motion"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/chatsky" }],
   },
 ];
