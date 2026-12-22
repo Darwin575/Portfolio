@@ -1,6 +1,6 @@
 // ============================================================================
-// ALL YOUR TEXT LIVES HERE. Edit this file; you rarely need to touch the rest.
-// Tip: keep your phone number and home address OUT of a public portfolio.
+// ALL TEXT LIVES HERE. Edit this file; you rarely need to touch the rest.
+// Tip: keep phone number and home address OUT of a public portfolio.
 // ============================================================================
 export const profile = {
   name: "Gerald Darwin Lariosa",
