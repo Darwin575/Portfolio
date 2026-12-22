@@ -10,7 +10,7 @@ export const profile = {
   location: "Metro Manila, Philippines",
   email: "geralddarwindagatan11@gmail.com",
   github: "Darwin575",
-  resume: "Resume.pdf",            // e.g. "resume.pdf" (put the PDF next to index.html). Leave "" to hide the button.
+  resume: "Resume.html",            // e.g. "resume.pdf" (put the PDF next to index.html). Leave "" to hide the button.
   terminal: [            // [command, output] lines typed in the hero
     ["whoami", "gerald-darwin-lariosa"],
     ["stack", "Python · Rust · TypeScript · Elasticsearch · Docker"],
