@@ -1,7 +1,40 @@
-%% STARTER FILE: replace this whole file with your own diagram.
-%% Keep the node ids (R, API, DB, CL) if you want the hover notes in diagrams/index.js to keep working.
-flowchart LR
-  R["React app"] -->|REST| API["Django REST API"]
-  API --> DB[("Database")]
-  API --> CL["Recurring expense<br/>detector"]
-  CL --> DB
+flowchart TB
+    browser([Person / Browser])
+
+    subgraph web[Web entry]
+        direction TB
+        nginx[Nginx proxy<br/>Port 80]
+        frontend[Next.js 14<br/>Port 3000]
+        nginx -->|Web| frontend
+    end
+
+    subgraph backend[Django backend]
+        direction TB
+        api[Django REST API<br/>Port 8000]
+        auth[Authentication<br/>JWT]
+        expenses[Expenses · Categories<br/>Budgets · Recurring]
+        analytics[Dashboard · Analytics<br/>Alerts · Exports]
+        api --> auth
+        api --> expenses
+        api --> analytics
+    end
+
+    db[(PostgreSQL 16<br/>Persistent Docker volume)]
+    static[Django static files]
+
+    browser -->|Pages| nginx
+    browser -->|REST API| api
+    nginx -.->|Optional proxy| api
+    auth -->|Users| db
+    expenses -->|Expense data| db
+    analytics -->|Queries| db
+    nginx -->|Static assets| static
+
+    classDef client fill:#eff6ff,stroke:#3b82f6,color:#172554,stroke-width:1.5px
+    classDef proxy fill:#f5f3ff,stroke:#8b5cf6,color:#2e1065,stroke-width:1.5px
+    classDef service fill:#ecfdf5,stroke:#10b981,color:#064e3b,stroke-width:1.5px
+    classDef data fill:#fff7ed,stroke:#f97316,color:#7c2d12,stroke-width:1.5px
+    class browser client
+    class nginx proxy
+    class frontend,api,auth,expenses,analytics service
+    class db,static data
