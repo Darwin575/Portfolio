@@ -37,7 +37,7 @@ export const projects = [
     title: "Motorcycle Rider, Helmet, and License Plate Detection with YOLO", tag: "computer vision",
     desc: "An end-to-end computer vision pipeline using YOLO11 to detect riders, license plates, and helmet compliance, enhanced with custom Albumentations preprocessing to improve generalization.",
     stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
-    links: [{ label: "Notebook", url: "https://drive.google.com/file/d/1SeERLPisoVpsSuiTGyu4rcQTMJL2QOZ0/view" }],
+    links: [{ label: "Notebook", url: "https://github.com/Darwin575/CV_projects/blob/main/Helmet_Detection.ipynb" }],
   },
   {
     title: "Document Tracking System", tag: "undergraduate thesis",
