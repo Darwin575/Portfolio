@@ -35,8 +35,8 @@ export const projects = [
   },
   {
     title: "Helmet Detection with YOLO", tag: "computer vision",
-    desc: "Fine-tuned a pretrained YOLO11 model on a public Roboflow dataset to detect riders, helmets, and number plates. 88.4% mAP50 on 188 validation images.",
-    stack: ["Python", "Ultralytics YOLO11", "Albumentations", "Colab"],
+    desc: "An end-to-end computer vision pipeline using YOLO11 to detect riders, license plates, and helmet compliance, enhanced with custom Albumentations preprocessing to improve generalization.",
+    stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
     links: [{ label: "Notebook", url: "https://drive.google.com/file/d/1SeERLPisoVpsSuiTGyu4rcQTMJL2QOZ0/view" }],
   },
   {
