@@ -6,7 +6,7 @@ export const profile = {
   name: "Gerald Darwin Lariosa",
   role: "Full Stack Developer",
   eyebrow: "Hi, I'm",
-  tagline: "I build APIs, data pipelines, and dashboards, and I like tracing a problem back to its cause.",
+  tagline: "I build web apps, APIs, and data pipelines. I enjoy untangling deep workflows, spotting what's missing before it breaks, and weighing trade-offs to find the cleanest fix.",
   location: "Metro Manila, Philippines",
   email: "geralddarwindagatan11@gmail.com",
   github: "Darwin575",
