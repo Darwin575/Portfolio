@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerald Darwin Lariosa — IT Solutions Analyst Resume</title>
+<style>
+  @page { size: A4; margin: 0.5in 0.625in; }
+  * { box-sizing: border-box; }
+
+  :root,
+  [data-theme="dark"] {
+    --page-bg: #0d1117;
+    --sheet-bg: #161b22;
+    --sheet-border: #30363d;
+    --text-strong: #e6edf3;
+    --text-body: #c9d1d9;
+    --text-mid: #9ca3af;
+    --text-muted: #8b949e;
+    --rule: #e6edf3;
+    --rule-sub: #30363d;
+    --link: #58a6ff;
+    --code-bg: #21262d;
+    --btn-bg: #21262d;
+    --btn-hover: #30363d;
+  }
+
+  [data-theme="light"] {
+    --page-bg: #f3f4f6;
+    --sheet-bg: #ffffff;
+    --sheet-border: #d0d7de;
+    --text-strong: #111111;
+    --text-body: #444444;
+    --text-mid: #555555;
+    --text-muted: #777777;
+    --rule: #111111;
+    --rule-sub: #111111;
+    --link: #2563EB;
+    --code-bg: #f0f2f5;
+    --btn-bg: #ffffff;
+    --btn-hover: #eaeef2;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Calibri, Carlito, Arial, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.25;
+    background: var(--page-bg);
+    color: var(--text-strong);
+    padding: 16px 12px 40px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .toolbar {
+    width: 100%;
+    max-width: 7.25in;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar button,
+  .toolbar a {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--text-strong);
+    background: var(--btn-bg);
+    border: 1px solid var(--sheet-border);
+    border-radius: 5px;
+    padding: 4px 9px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .toolbar button:hover,
+  .toolbar a:hover {
+    background: var(--btn-hover);
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 7.25in;
+    margin: 0 auto;
+    padding: 0.5in 0.625in;
+    background: var(--sheet-bg);
+    border: 1px solid var(--sheet-border);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26pt;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.5px;
+    color: var(--text-strong);
+    line-height: 1.1;
+  }
+
+  .title {
+    font-size: 10.5pt;
+    font-style: italic;
+    color: var(--text-mid);
+    margin: 2px 0 0;
+  }
+
+  .contact {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact a { color: var(--link); text-decoration: underline; }
+
+  .rule {
+    border: 0;
+    border-top: 2px solid var(--rule);
+    margin: 6px 0 0;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-strong);
+    border-bottom: 1px solid var(--rule-sub);
+    padding-bottom: 2px;
+    margin: 10px 0 4px;
+  }
+
+  p {
+    margin: 2px 0;
+    color: var(--text-body);
+  }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.8pt;
+    background: var(--code-bg);
+    padding: 0 3px;
+    border-radius: 2px;
+    color: var(--text-strong);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 6px 0 1px;
+    gap: 8px;
+  }
+
+  .row .left { font-weight: 700; font-size: 9.5pt; color: var(--text-strong); }
+  .row .mid { font-style: italic; color: var(--text-mid); font-size: 9pt; }
+  .row .right { font-size: 8pt; color: var(--text-muted); white-space: nowrap; }
+
+  ul {
+    margin: 2px 0 4px 0;
+    padding-left: 14px;
+    list-style: none;
+  }
+
+  ul li {
+    position: relative;
+    margin: 1.5px 0;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
+  }
+
+  ul li::before {
+    content: "–";
+    position: absolute;
+    left: -12px;
+    color: var(--text-mid);
+  }
+
+  ul li b { color: var(--text-strong); font-weight: 700; }
+
+  table.skills {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  table.skills td {
+    vertical-align: top;
+    padding: 1.5px 0;
+  }
+
+  table.skills td:first-child {
+    font-weight: 700;
+    width: 1.4in;
+    color: var(--text-strong);
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+
+  table.skills td:last-child { color: var(--text-body); }
+
+  .proj-head {
+    margin: 6px 0 1px;
+    font-size: 9pt;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .proj-head .name { font-weight: 700; color: var(--text-strong); }
+  .proj-head .stack { font-style: italic; color: var(--text-muted); font-size: 7.5pt; }
+  .proj-head a { color: var(--link); text-decoration: underline; font-size: 7.5pt; }
+
+  .edu-line {
+    margin: 4px 0 0;
+    font-size: 9pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .edu-line .deg { font-weight: 700; color: var(--text-strong); }
+  .edu-line .school { font-style: italic; color: var(--text-mid); font-weight: 400; }
+  .edu-line .year { color: var(--text-muted); font-size: 8pt; white-space: nowrap; }
+  .edu-note { font-style: italic; color: var(--text-muted); font-size: 7.5pt; margin: 2px 0 0; }
+
+  /* Mobile: keep exact print proportions, just tighten sheet padding & buttons */
+  @media screen and (max-width: 640px) {
+    body { padding: 10px 8px 28px; }
+    .toolbar button,
+    .toolbar a {
+      font-size: 10px;
+      padding: 3px 7px;
+    }
+    .sheet { padding: 14px 12px; }
+    .row, .edu-line { flex-wrap: wrap; gap: 2px 8px; }
+    .row .right, .edu-line .year { white-space: normal; }
+    table.skills td:first-child { width: auto; white-space: normal; }
+  }
+
+  /* Print: hide toolbar and force light A4 colors */
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .toolbar { display: none !important; }
+    .sheet {
+      background: #ffffff !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+    h1, h2, .row .left, ul li b, table.skills td:first-child, .proj-head .name, .edu-line .deg {
+      color: #111111 !important;
+    }
+    p, ul li, table.skills td:last-child { color: #444444 !important; }
+    .title, .row .mid, .edu-line .school, ul li::before { color: #555555 !important; }
+    .contact, .row .right, .proj-head .stack, .edu-line .year, .edu-note { color: #777777 !important; }
+    .rule, h2 { border-color: #111111 !important; }
+    .contact a, .proj-head a { color: #2563EB !important; }
+    code { background: transparent !important; color: #111111 !important; padding: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="index.html">← Back to Portfolio</a>
+  <div class="toolbar-group">
+    <button id="themeToggle" type="button">Light theme</button>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="sheet">
+  <h1>Gerald Darwin Lariosa</h1>
+  <div class="title">IT Solutions Analyst &nbsp;·&nbsp; Systems Analysis &amp; Business Process Automation</div>
+  <div class="contact">
+    09973585631 &nbsp;·&nbsp; geralddarwindagatan11@gmail.com &nbsp;·&nbsp;
+    <a href="https://github.com/Darwin575">github.com/Darwin575</a> &nbsp;·&nbsp;
+    North Caloocan, Metro Manila
+  </div>
+  <hr class="rule">
+
+  <h2>Summary</h2>
+  <p>Computer Science graduate with 7 months of production experience translating business needs into working IT solutions, automating recurring workflows, and resolving live system discrepancies. Naturally curious and solution-oriented—comfortable exploring new ideas and evaluating multiple approaches to improve operational efficiency, even under tight deadlines. Experienced in systems analysis, data reconciliation, API integration, and end-to-end implementation across web applications, databases, and containerized environments.</p>
+
+  <h2>Core Competencies &amp; Technical Skills</h2>
+  <table class="skills">
+    <tr><td>Systems &amp; Business Analysis</td><td>Requirements gathering, workflow mapping, root-cause analysis, process automation, edge-case validation, incident resolution</td></tr>
+    <tr><td>Solutions Implementation</td><td>End-to-end system delivery, REST API integration, scheduled data reconciliation (Celery), Google Apps Script, Docker, CI/CD</td></tr>
+    <tr><td>Data &amp; Reporting</td><td>SQL (PostgreSQL, MySQL, SQLite), Elasticsearch 8 pipelines &amp; aggregations, budget/expense tracking, Pandas, Pydantic, Google Sheets/Docs</td></tr>
+    <tr><td>Software &amp; Web Stack</td><td>Python, TypeScript, JavaScript, Rust, C#, PHP, React, Next.js 15, FastAPI, Django REST Framework, HTML/CSS, Bootstrap, Tailwind CSS</td></tr>
+    <tr><td>Tools &amp; Collaboration</td><td>Git, Postman, Linux (Ubuntu, CachyOS), structured logging, Agile/weekly release cycles, AI-assisted development workflows</td></tr>
+  </table>
+
+  <h2>Work Experience</h2>
+
+  <div class="row">
+    <div><span class="left">Full Stack Developer</span> <span class="mid">· CyTech International (Cybersecurity SaaS)</span></div>
+    <div class="right">Sept 2025 – Apr 2026</div>
+  </div>
+  <ul>
+    <li><b>Analyzed and resolved live system issues:</b> traced discrepancies end-to-end across multi-tenant data isolation issues, API contract mismatches, Elasticsearch indexing bugs, and container connection errors using structured logging and local replication.</li>
+    <li><b>Built data pipelines and automated reconciliation:</b> designed Elasticsearch 8 data pipelines (risk classification tiers, time-series aggregations, <code>search_after</code> pagination, dual index support) and scheduled Celery jobs with automated stale-record cleanup and historical syncs.</li>
+    <li><b>Implemented cross-module integrations and APIs:</b> delivered REST APIs in Python and Rust with HMAC authentication, standardized TypeScript data layers across 4 product modules, and shipped weekly releases via Docker and AWS S3.</li>
+  </ul>
+
+  <div class="row">
+    <div><span class="left">Computer Science Intern</span> <span class="mid">· Bureau of Jail Management and Penology (BJMP) Region 10</span></div>
+    <div class="right">2025</div>
+  </div>
+  <ul>
+    <li><b>Streamlined internal workflows:</b> optimized an internal Learning Management System for mobile responsiveness and automated access to Google Docs and Sheets using Google Apps Script.</li>
+  </ul>
+
+  <h2>Relevant Projects</h2>
+
+  <div class="proj-head">
+    <span class="name">Expense Tracker EMC</span> &nbsp;·&nbsp;
+    <span class="stack">Django REST Framework · React · Docker · Solo</span> &nbsp;·&nbsp;
+    <a href="https://github.com/Darwin575/expense-tracker-emc">github.com/Darwin575/expense-tracker-emc</a>
+  </div>
+  <ul>
+    <li><b>Built an expense and budget aggregation web app:</b> implemented a recurring-expense classifier using transaction history and keyword patterns, live budget aggregation pipelines, and containerized deployment.</li>
+  </ul>
+
+  <div class="proj-head">
+    <span class="name">Document Tracking System (Undergraduate Thesis)</span> &nbsp;·&nbsp;
+    <span class="stack">PHP · MySQL · jQuery · Bootstrap · PDF.js · TCPDF · Solo</span> &nbsp;·&nbsp;
+    <a href="https://github.com/Darwin575/DTS">github.com/Darwin575/DTS</a>
+  </div>
+  <ul>
+    <li><b>Digitized document routing and approval workflows:</b> built a deterministic state machine for ordered routing, TCPDF routing-sheet generation, QR code tracking, RBAC, OTP verification, and audit trailing.</li>
+    <li><b>Pushed efficiency improvements under tight deadlines:</b> proposed and built a <b>document editor/annotator</b> and <b>e-signature stamping feature</b> to capture and append signatures directly onto documents—reducing manual print-sign-scan steps while managing complexity through edge-case testing.</li>
+  </ul>
+
+  <div class="proj-head">
+    <span class="name">AI-Powered Intelligence Scraper</span> &nbsp;·&nbsp;
+    <span class="stack">Python · Playwright · Gemini 2.5 Flash · Pydantic · Asyncio · Solo</span> &nbsp;·&nbsp;
+    <a href="https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb">github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb</a>
+  </div>
+  <ul>
+    <li><b>Automated unstructured-to-structured data extraction:</b> combined Playwright and Gemini 2.5 Flash to extract information from dynamic web pages and convert messy HTML into validated, schema-driven JSON.</li>
+    <li><b>Ensured data quality and reliability:</b> enforced Pydantic schema validation on all outputs with async concurrency, rotating user agents, and error handling so individual failures do not halt batch runs.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="edu-line">
+    <div><span class="deg">Bachelor of Science in Computer Science</span> <span class="school">· University of Science and Technology of Southern Philippines, Alubijid</span></div>
+    <div class="year">2025</div>
+  </div>
+  <p class="edu-note">Relevant coursework: Data Structures &amp; Algorithms, Database Systems, Artificial Intelligence, Intelligent Systems, Affective Computing.</p>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("themeToggle");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    toggleBtn.textContent = theme === "dark" ? "Light theme" : "Dark theme";
+    localStorage.setItem("resume-theme", theme);
+  }
+
+  const saved = localStorage.getItem("resume-theme");
+  applyTheme(saved === "light" ? "light" : "dark");
+
+  toggleBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  });
+</script>
+
+</body>
+</html>
