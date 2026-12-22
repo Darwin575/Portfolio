@@ -47,8 +47,8 @@ export const projects = [
   },
   {
     title: "Expense Tracker EMC", tag: "full stack",
-    desc: "Tracks spending against budgets with live usage alerts and detects bills that repeat every month. Runs in Docker.",
-    stack: ["Django REST", "React", "Docker"],
+    desc: "Full-stack expense tracker for managing expenses, budgets, recurring payments, and spending insights.",
+    stack: ["Next.js", "Django REST Framework", "PostgreSQL", "TypeScript", "TanStack Query", "Tailwind CSS", "Docker"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/expense-tracker-emc" }],
   },
   {
