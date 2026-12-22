@@ -1,7 +1,36 @@
 flowchart LR
-  U["URL list"] --> PW["Playwright<br/>loads the page"]
-  PW -->|raw HTML| MD["Convert to<br/>Markdown"]
-  MD --> LLM["Gemini 2.5 Flash<br/>extract fields as JSON"]
-  LLM --> V{"Pydantic<br/>schema check"}
-  V -->|valid| OK[("Clean records")]
-  V -->|invalid| R["Rejected<br/>and logged"]
+    subgraph Colab[Google Colab notebook]
+        INPUT["Configuration<br/>RemoteOK URL + Gemini API key<br/>(Colab Secrets)"]
+        PY["Async Python orchestrator<br/>asyncio + nest_asyncio"]
+    end
+
+    subgraph Scrape[Browser scraping]
+        PW["Playwright<br/>headless Chromium"]
+        SITE["RemoteOK job board"]
+        HTML["Rendered page HTML"]
+        MD["Markdownify<br/>HTML to clean Markdown"]
+        TRIM["Prompt input<br/>first 15,000 characters"]
+    end
+
+    subgraph Structure[AI structuring]
+        GEMINI["Gemini 2.5 Flash<br/>JSON response + JobListing schema"]
+        RESULT["Structured job listings<br/>title · company · salary · skills"]
+        DISPLAY["JSON result in notebook"]
+    end
+
+    INPUT --> PY
+    PY -->|launch browser| PW
+    PW -->|navigate and scroll| SITE
+    SITE -->|rendered content| HTML
+    HTML --> MD --> TRIM
+    TRIM -->|extraction prompt| GEMINI
+    GEMINI -->|JSON response| RESULT --> DISPLAY
+
+    classDef config fill:#eef2ff,stroke:#6366f1,color:#1e1b4b,stroke-width:1.5px
+    classDef scrape fill:#ecfeff,stroke:#0891b2,color:#164e63,stroke-width:1.5px
+    classDef ai fill:#f5f3ff,stroke:#7c3aed,color:#2e1065,stroke-width:1.5px
+    classDef output fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px
+    class INPUT,PY config
+    class PW,SITE,HTML,MD,TRIM scrape
+    class GEMINI ai
+    class RESULT,DISPLAY output
