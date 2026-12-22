@@ -53,8 +53,8 @@ export const projects = [
   },
   {
     title: "Chatsky", tag: "real time",
-    desc: "Anonymous real-time chat over WebSockets with reply threads, image attachments, and browser notifications.",
-    stack: ["Next.js", "NestJS", "Socket.io", "Framer Motion"],
+    desc: "Anonymous real-time chat with live messaging, reply context, and image sharing.",
+    stack: ["Next.js", "NestJS", "Socket.IO", "PostgreSQL", "TypeORM", "Framer Motion"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/chatsky" }],
   },
 ];
