@@ -33,7 +33,7 @@ function renderHero() {
   cta.append(
     h("a", { class: "btn primary", href: "#demos" }, "Try the live demos"),
     h("a", { class: "btn", href: `https://github.com/${profile.github}`, target: "_blank", rel: "noopener" }, "GitHub"),
-    profile.resume ? h("a", { class: "btn", href: profile.resume, target: "_blank", rel: "noopener" }, "Resume (PDF)") : null,
+    profile.resume ? h("a", { class: "btn", href: profile.resume, target: "_blank", rel: "noopener" }, "Open resume") : null,
   );
   document.title = `${profile.name} | ${profile.role}`;
 }
