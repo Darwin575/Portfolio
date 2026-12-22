@@ -29,8 +29,8 @@ export const skills = [
 export const projects = [
   {
     title: "AI-Powered Intelligence Scraper", tag: "LLM · automation",
-    desc: "Loads JavaScript-heavy pages with Playwright, turns the HTML into Markdown to cut token use, and has Gemini return structured JSON that Pydantic checks against a fixed schema.",
-    stack: ["Python", "Playwright", "Gemini 2.5 Flash", "Pydantic", "asyncio"],
+    desc: "A web scraper that extracts remote job listings with Playwright and uses Google Gemini to transform unstructured page content into structured job data.",
+    stack: ["Python", "Playwright", "Chromium", "Google Gemini", "Pydantic", "Markdownify", "asyncio"],
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb" }],
   },
   {
