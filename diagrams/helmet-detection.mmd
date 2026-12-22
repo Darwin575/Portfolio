@@ -1,0 +1,55 @@
+flowchart TD
+    %% Styling Definition
+    classDef data fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px,color:#000;
+    classDef process fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#000;
+    classDef model fill:#e8f5e9,stroke:#4caf50,stroke-width:2px,color:#000;
+    classDef output fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#000;
+
+    %% Nodes Definition
+    subgraph IA [1. Data Acquisition]
+        A[Roboflow API] -->|Download YOLOv11 dataset| B[(Raw Local Dataset:
+/content/helmet-detection-2-3)]
+    end
+
+    subgraph PP [2. Data Augmentation & Preprocessing]
+        B --> C[Albumentations Pipeline]
+        C -->|Apply Transforms| D["Augmentations:
+- Horizontal Flip
+- Vertical Flip
+- Rotate (45°)
+- Brightness/Contrast
+- Blur"]
+        D -->|Save & Merge| E[(Expanded Train Set:
+images/ & labels/)]
+    end
+
+    subgraph TR [3. YOLOv11 Training]
+        E --> F["YOLO11n Model
+(yolo11n.pt)"]
+        F -->|Train for 50 Epochs| G[Training Loop:
+Loss and Metrics Optimization]
+        G -->|Output| H[(runs/detect/train/)]
+        H --> I[best.pt / last.pt weights]
+        H --> J[results.csv]
+    end
+
+    subgraph EV [4. Evaluation & Diagnostics]
+        J --> K[Loss & mAP Curve Plotting]
+        I --> L[Validation:
+runs/detect/val/]
+        L --> M[Confusion Matrix,
+Precision, Recall & mAP50]
+    end
+
+    subgraph IN [5. Interactive Inference]
+        I --> N[Inference Engine]
+        O[ipywidgets: FileUpload] -->|Upload image| N
+        N -->|Run Detection| P["Prediction Visualizations
+(runs/detect/predict)"]
+    end
+
+    %% Class Assignments
+    class B,E,H,I,J data;
+    class C,D,G,K,L process;
+    class A,F,N model;
+    class M,O,P output;
