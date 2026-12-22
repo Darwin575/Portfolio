@@ -1,4 +1,45 @@
-%% STARTER FILE: replace this whole file with your own diagram.
-%% Keep the node ids (C, WS, S) if you want the hover notes in diagrams/index.js to keep working.
 flowchart LR
-  C["Next.js client"] <--> WS{{"Socket.io<br/>WebSocket"}} <--> S["NestJS server"]
+    Browser["Browser client<br/>Next.js · :3000"]
+
+    subgraph Backend["NestJS application · :3002"]
+        direction TB
+        Auth["Anonymous Auth<br/>POST /auth/anonymous<br/>Issues guest identity + JWT"]
+        ChatREST["Chat REST API<br/>GET /chat/messages<br/>Loads latest 100 messages"]
+        Gateway["Chat Gateway<br/>Socket.IO events<br/>msgToServer · activeUsers"]
+        ChatService["Chat Service<br/>Creates and fetches messages"]
+        Upload["Upload API<br/>POST /upload<br/>Stores image, returns URL"]
+        Static["Static File Serving<br/>GET /uploads/:filename"]
+
+        ChatREST -->|fetch history| ChatService
+        Gateway -->|save before broadcast| ChatService
+    end
+
+    subgraph Storage["Data and file storage"]
+        direction TB
+        PostgreSQL[("PostgreSQL<br/>Chat messages, replies,<br/>image URLs, timestamps")]
+        Files[("Local disk<br/>backend/uploads/<br/>Image binaries")]
+        Redis[("Redis<br/>Provisioned in Docker Compose;<br/>not currently used by the app")]
+    end
+
+    Browser -->|REST: anonymous sign-in| Auth
+    Auth -->|guest identity + JWT| Browser
+    Browser -->|REST: chat history| ChatREST
+    Browser <-->|Socket.IO: messages and presence| Gateway
+    Browser -->|REST: image upload| Upload
+    Browser -->|HTTP: request uploaded image| Static
+
+    ChatService -->|TypeORM read/write| PostgreSQL
+    Upload -->|write image file| Files
+    Static -->|read image file| Files
+
+    classDef client fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef service fill:#ffffff,stroke:#7c3aed,color:#1e1b4b,stroke-width:1.5px
+    classDef database fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px
+    classDef media fill:#fff7ed,stroke:#d97706,color:#7c2d12,stroke-width:1.5px
+    classDef unused fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-dasharray:5 5
+
+    class Browser client
+    class Auth,ChatREST,Gateway,ChatService,Upload,Static service
+    class PostgreSQL database
+    class Files media
+    class Redis unused
