@@ -161,7 +161,7 @@ const commands = () => [
   { label: "Copy email address", hint: "contact", keywords: "mail", run: copyEmail },
   { label: "Send an email", hint: "contact", keywords: "mailto hire", run: () => { location.href = `mailto:${profile.email}`; } },
   { label: "Open GitHub profile", hint: "link", keywords: "code repos", run: () => window.open(`https://github.com/${profile.github}`, "_blank", "noopener") },
-  ...(profile.resume ? [{ label: "Open resume (PDF)", hint: "link", keywords: "cv", run: () => window.open(profile.resume, "_blank", "noopener") }] : []),
+  ...(profile.resume ? [{ label: "Open resume", hint: "link", keywords: "cv pdf", run: () => window.open(profile.resume, "_blank", "noopener") }] : []),
 ];
 const palette = createPalette(commands);
 $("#openPalette").addEventListener("click", palette.open);
