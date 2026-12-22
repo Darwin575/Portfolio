@@ -1,0 +1,8 @@
+%% STARTER FILE: replace this whole file with your own diagram.
+%% Keep the node ids (U, S, Q, A, D) if you want the hover notes in diagrams/index.js to keep working.
+flowchart LR
+  U["Staff<br/>create the document"] --> S{"State machine<br/>next allowed step"}
+  S --> Q["QR code and<br/>routing sheet"]
+  Q -->|scan at each office| S
+  S --> A["Audit trail<br/>who, what, when"]
+  S --> D[("MySQL")]

@@ -1,0 +1,79 @@
+// ============================================================================
+// ALL YOUR TEXT LIVES HERE. Edit this file; you rarely need to touch the rest.
+// Tip: keep your phone number and home address OUT of a public portfolio.
+// ============================================================================
+export const profile = {
+  name: "Gerald Darwin Lariosa",
+  role: "Full Stack Developer",
+  eyebrow: "Hi, I'm",
+  tagline: "I build APIs, data pipelines, and dashboards, and I like tracing a problem back to its cause.",
+  location: "Metro Manila, Philippines",
+  email: "geralddarwindagatan11@gmail.com",
+  github: "Darwin575",
+  resume: "",            // e.g. "resume.pdf" (put the PDF next to index.html). Leave "" to hide the button.
+  terminal: [            // [command, output] lines typed in the hero
+    ["whoami", "gerald-darwin-lariosa"],
+    ["stack", "Python · Rust · TypeScript · Elasticsearch · Docker"],
+    ["status", "open to work"],
+  ],
+};
+
+export const skills = [
+  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "PHP", "SQL"] },
+  { group: "Web", items: ["React", "Next.js", "FastAPI", "Django REST", "NestJS", "Tailwind CSS"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Elasticsearch", "Pandas"] },
+  { group: "AI & Vision", items: ["Gemini API", "Pydantic", "YOLO (Ultralytics)", "OpenCV", "Playwright"] },
+  { group: "Tools", items: ["Docker", "Git", "Linux", "Postman", "Celery"] },
+];
+
+export const projects = [
+  {
+    title: "AI-Powered Intelligence Scraper", tag: "LLM · automation",
+    desc: "Loads JavaScript-heavy pages with Playwright, turns the HTML into Markdown to cut token use, and has Gemini return structured JSON that Pydantic checks against a fixed schema.",
+    stack: ["Python", "Playwright", "Gemini 2.5 Flash", "Pydantic", "asyncio"],
+    links: [{ label: "Notebook", url: "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb" }],
+  },
+  {
+    title: "Helmet Detection with YOLO", tag: "computer vision",
+    desc: "Fine-tuned a pretrained YOLO11 model on a public Roboflow dataset to detect riders, helmets, and number plates. 88.4% mAP50 on 188 validation images.",
+    stack: ["Python", "Ultralytics YOLO11", "Albumentations", "Colab"],
+    links: [{ label: "Notebook", url: "https://drive.google.com/file/d/1SeERLPisoVpsSuiTGyu4rcQTMJL2QOZ0/view" }],
+  },
+  {
+    title: "Document Tracking System", tag: "undergraduate thesis",
+    desc: "Moves each document through fixed approval steps with a history of who did what. Forms, search, QR-coded routing sheets, reports, user roles, OTP login, and an audit trail. Built for BJMP.",
+    stack: ["PHP", "MySQL", "jQuery", "Bootstrap"],
+    links: [{ label: "GitHub", url: "https://github.com/Darwin575/DTS" }],
+  },
+  {
+    title: "Expense Tracker EMC", tag: "full stack",
+    desc: "Tracks spending against budgets with live usage alerts and detects bills that repeat every month. Runs in Docker.",
+    stack: ["Django REST", "React", "Docker"],
+    links: [{ label: "GitHub", url: "https://github.com/Darwin575/expense-tracker-emc" }],
+  },
+  {
+    title: "Chatsky", tag: "real time",
+    desc: "Anonymous real-time chat over WebSockets with reply threads, image attachments, and browser notifications.",
+    stack: ["Next.js", "NestJS", "Socket.io", "Framer Motion"],
+    links: [{ label: "GitHub", url: "https://github.com/Darwin575/chatsky" }],
+  },
+];
+
+export const experience = [
+  {
+    title: "Web Developer", org: "CyTech International", meta: "Sept 2025 – Apr 2026",
+    bullets: [
+      "Built REST APIs in Python and Rust and the dashboards that show their data.",
+      "Wrote Elasticsearch queries and scheduled jobs for reports and record syncing.",
+      "Traced live problems through logs, fixed them, and wrote down what changed.",
+    ],
+  },
+  {
+    title: "Computer Science Intern", org: "BJMP Region 10", meta: "",
+    bullets: ["Improved an internal Learning Management System with Google Apps Script."],
+  },
+  {
+    title: "B.S. Computer Science", org: "University of Science and Technology of Southern Philippines, Alubijid", meta: "2025",
+    bullets: ["Scholar / Dean's List, 5 terms."],
+  },
+];

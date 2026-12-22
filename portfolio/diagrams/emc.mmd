@@ -1,0 +1,7 @@
+%% STARTER FILE: replace this whole file with your own diagram.
+%% Keep the node ids (R, API, DB, CL) if you want the hover notes in diagrams/index.js to keep working.
+flowchart LR
+  R["React app"] -->|REST| API["Django REST API"]
+  API --> DB[("Database")]
+  API --> CL["Recurring expense<br/>detector"]
+  CL --> DB

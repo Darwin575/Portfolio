@@ -1,0 +1,7 @@
+flowchart LR
+  U["URL list"] --> PW["Playwright<br/>loads the page"]
+  PW -->|raw HTML| MD["Convert to<br/>Markdown"]
+  MD --> LLM["Gemini 2.5 Flash<br/>extract fields as JSON"]
+  LLM --> V{"Pydantic<br/>schema check"}
+  V -->|valid| OK[("Clean records")]
+  V -->|invalid| R["Rejected<br/>and logged"]
