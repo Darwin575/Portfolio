@@ -19,8 +19,9 @@ export const profile = {
 };
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "PHP", "SQL"] },
-  { group: "Web", items: ["React", "Next.js", "FastAPI", "Django REST", "NestJS", "Tailwind CSS"] },
+  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "PHP", "SQL", "C#"] },
+  { group: "Web", items: ["React", "Next.js", "FastAPI", "Django REST", "Rocket", "NestJS", "Tailwind CSS", "jQuery", "Bootstrap", "LESS"] },
+  { group: "Desktop", items: ["Electron", "Windows Form"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Elasticsearch", "Pandas"] },
   { group: "AI & Vision", items: ["Gemini API", "Pydantic", "YOLO (Ultralytics)", "OpenCV", "Playwright"] },
   { group: "Tools", items: ["Docker", "Git", "Linux", "Postman", "Celery"] },
