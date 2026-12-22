@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerald Darwin Lariosa | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Gerald Darwin Lariosa: APIs, data pipelines, dashboards, and computer vision projects, with live demos and architecture diagrams.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Runs before first paint so the page never flashes the wrong theme.
+  document.documentElement.classList.add("js");
+  try {
+    const t = localStorage.getItem("theme");
+    if (t) document.documentElement.dataset.theme = t;
+    else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Home">gerald<span>.dev</span></a>
+    <nav aria-label="Sections" class="links">
+      <a href="#projects">Projects</a>
+      <a href="#demos">Live demos</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="kbd-btn" id="openPalette" type="button" aria-label="Open command palette">
+      <span class="kbd-text">Jump to…</span> <kbd id="kbdHint">Ctrl K</kbd>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">◐</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow"></p>
+        <h1 id="heroName"></h1>
+        <p class="lead" id="heroTagline"></p>
+        <div class="cta" id="heroCta"></div>
+      </div>
+      <div class="term" aria-label="Terminal intro">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <h2 class="sec-title">Skills</h2>
+      <div class="skills" id="skills"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="sec-title">Projects</h2>
+      <div class="grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <h2 class="sec-title">Live demos</h2>
+      <p class="sec-sub">Small working versions of things I have built. They run in your browser, no server needed.</p>
+      <div class="tabs" id="demoTabs" role="tablist" aria-label="Demos"></div>
+      <div class="panel" id="demoBody"></div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <h2 class="sec-title">Architecture</h2>
+      <p class="sec-sub">Hover or tap a box to see what it does. Drag to pan, use + and − to zoom.</p>
+      <div id="diagramRoot"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2 class="sec-title">Experience &amp; education</h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="wrap">
+      <h2 class="sec-title">Live from GitHub</h2>
+      <p class="sec-sub">Fetched right now from the public GitHub API.</p>
+      <div class="grid" id="repos"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="sec-title">Contact</h2>
+      <div class="panel contact" id="contactBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Built with plain HTML, CSS, and JavaScript. Press <kbd class="kbd-inline">Ctrl K</kbd> to jump around.</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="palette" class="palette" hidden>
+  <div class="palette-back" data-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-input"><span class="prompt">›</span>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command or section…" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+    </div>
+    <ul id="paletteList" role="listbox"></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<noscript><p style="padding:20px">This portfolio needs JavaScript. My code is at github.com/Darwin575.</p></noscript>
+</body>
+</html>
