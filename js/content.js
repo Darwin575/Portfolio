@@ -34,7 +34,7 @@ export const projects = [
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb" }],
   },
   {
-    title: "Helmet Detection with YOLO", tag: "computer vision",
+    title: "Motorcycle Rider, Helmet, and License Plate Detection with YOLO", tag: "computer vision",
     desc: "An end-to-end computer vision pipeline using YOLO11 to detect riders, license plates, and helmet compliance, enhanced with custom Albumentations preprocessing to improve generalization.",
     stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
     links: [{ label: "Notebook", url: "https://drive.google.com/file/d/1SeERLPisoVpsSuiTGyu4rcQTMJL2QOZ0/view" }],
