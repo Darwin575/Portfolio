@@ -223,6 +223,9 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
   .links { display: none; }
   .kbd-text { display: none; }
   .skill-row { grid-template-columns: 1fr; gap: 4px; }
+  #repos .card-top { flex-wrap: wrap; }
+  #repos .card-top h3 { min-width: 0; overflow-wrap: anywhere; }
+  #repos .card-top .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   section { padding: 52px 0; }
   .viewer { height: 360px; }
 }
