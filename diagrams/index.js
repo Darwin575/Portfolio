@@ -52,7 +52,7 @@ export const diagrams = [
   },
   {
     id: "helmet", title: "Helmet Detection", type: "mermaid", file: "diagrams/helmet-training.mmd",
-    caption: "Helmet Detection: how the YOLO model was trained and tested (hand-made SVG).",
+    caption: "Helmet Detection: how the YOLO model was trained and tested.",
     notes: {
       data: "Public Roboflow dataset in YOLO format: riders, helmets, riders without helmets, number plates.",
       aug: "Albumentations makes extra copies of the training images (3,900 training images in total).",
