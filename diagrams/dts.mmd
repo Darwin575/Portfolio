@@ -1,8 +1,45 @@
-%% STARTER FILE: replace this whole file with your own diagram.
-%% Keep the node ids (U, S, Q, A, D) if you want the hover notes in diagrams/index.js to keep working.
 flowchart LR
-  U["Staff<br/>create the document"] --> S{"State machine<br/>next allowed step"}
-  S --> Q["QR code and<br/>routing sheet"]
-  Q -->|scan at each office| S
-  S --> A["Audit trail<br/>who, what, when"]
-  S --> D[("MySQL")]
+    actor["Users and administrators"]
+
+    subgraph client["Browser"]
+        ui["HTML / CSS / JavaScript<br/>jQuery UI"]
+        pdf["PDF.js<br/>view and annotate"]
+    end
+
+    subgraph app["Apache web server · PHP application"]
+        routes["PHP pages and AJAX endpoints"]
+        auth["Authentication and sessions<br/>CSRF · role checks · OTP"]
+        docs["Document workflow<br/>upload · routing · signatures"]
+        admin["Administration and notifications"]
+        reports["Activity and access reports"]
+        libs["PHP libraries<br/>PDF generation · QR codes"]
+    end
+
+    db[("MySQL database<br/>users · documents · routes<br/>notifications · audit records")]
+    files[("Application file storage<br/>PDFs · route sheets · signatures<br/>profile images")]
+    smtp["SMTP mail service"]
+
+    actor <--> ui
+    ui <--> routes
+    pdf <--> routes
+    routes --> auth
+    routes --> docs
+    routes --> admin
+    routes --> reports
+    docs --> libs
+    auth <--> db
+    docs <--> db
+    admin <--> db
+    reports <--> db
+    docs <--> files
+    libs --> files
+    auth -->|"OTP email"| smtp
+
+    classDef actor fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef client fill:#eff6ff,stroke:#3b82f6,color:#172554
+    classDef service fill:#ecfdf5,stroke:#10b981,color:#064e3b
+    classDef datastore fill:#fff7ed,stroke:#f97316,color:#7c2d12
+    class actor actor
+    class ui,pdf client
+    class routes,auth,docs,admin,reports,libs service
+    class db,files,smtp datastore
