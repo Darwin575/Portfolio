@@ -51,7 +51,7 @@ export const diagrams = [
     },
   },
   {
-    id: "helmet", title: "Helmet Detection", type: "svg", file: "diagrams/helmet-training.svg",
+    id: "helmet", title: "Helmet Detection", type: "svg", file: "diagrams/helmet-training.mmd",
     caption: "Helmet Detection: how the YOLO model was trained and tested (hand-made SVG).",
     notes: {
       data: "Public Roboflow dataset in YOLO format: riders, helmets, riders without helmets, number plates.",
