@@ -91,13 +91,20 @@ function setupChipCarousel(tabs) {
   let buttons = [];
   const refreshButtons = () => { buttons = [...tabs.querySelectorAll(":scope > button")]; };
 
+  // Carousel activates when buttons would wrap to a second row.
+  // When already active, fall back to width comparison (buttons are now in
+  // a nowrap track, so their `top` values are all equal and can't be used).
   function overflows() {
     if (!buttons.length) return false;
-    const cs = getComputedStyle(tabs);
-    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
-    const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
-                + gap * Math.max(0, buttons.length - 1);
-    return total > tabs.clientWidth + 1;
+    if (active) {
+      const cs = getComputedStyle(tabs);
+      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
+                  + gap * Math.max(0, buttons.length - 1);
+      return total > tabs.clientWidth + 1;
+    }
+    const tops = buttons.map(b => Math.round(b.getBoundingClientRect().top));
+    return new Set(tops).size > 1;
   }
 
   let active = false;
@@ -108,8 +115,8 @@ function setupChipCarousel(tabs) {
   let lastScrollLeft = 0;
   let wrapping = false;
   let resumeTimer = 0;
+  let resizeTimer = 0;
   let groupMiddle = null;
-  let resizeRaf = 0;
 
   const autoAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -184,7 +191,7 @@ function setupChipCarousel(tabs) {
     active = false;
     stop();
     clearTimeout(resumeTimer);
-    clearTimeout(resizeRaf);
+    clearTimeout(resizeTimer);
     tabs.classList.remove("tabs-carousel");
     tabs.scrollLeft = 0;
     groupMiddle = null;
@@ -250,8 +257,8 @@ function setupChipCarousel(tabs) {
   }
 
   window.addEventListener("resize", () => {
-    cancelAnimationFrame(resizeRaf);
-    resizeRaf = requestAnimationFrame(sync);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sync, 150);
   });
 
   tabs._syncCarousel = sync;
@@ -422,8 +429,6 @@ function setupMotion() {
 }
 
 // ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
-// ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
-// ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
 // Only activates when tabs overflow their container. On wide viewports where
 // every tab fits in a single row, no marquee, no scroll — just a static row.
 function setupTabScroller(tabs) {
@@ -436,18 +441,24 @@ function setupTabScroller(tabs) {
   if (!buttons.length) return;
 
   // ---- overflow detection ----
-  // Tabs overflow if their combined width (plus gaps) exceeds the container.
+  // Carousel activates when buttons would wrap to a second row.
+  // When already active, fall back to width comparison (buttons are now in
+  // a nowrap track, so their `top` values are all equal and can't be used).
   function overflows() {
-    const cs = getComputedStyle(tabs);
-    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
-    const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
-                + gap * Math.max(0, buttons.length - 1);
-    // 1px tolerance for rounding.
-    return total > tabs.clientWidth + 1;
+    if (!buttons.length) return false;
+    if (active) {
+      const cs = getComputedStyle(tabs);
+      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
+                  + gap * Math.max(0, buttons.length - 1);
+      return total > tabs.clientWidth + 1;
+    }
+    const tops = buttons.map(b => Math.round(b.getBoundingClientRect().top));
+    return new Set(tops).size > 1;
   }
 
   // ---- carousel state ----
-  let active = false;          // is the carousel currently built & running?
+  let active = false;
   let dir = 1;
   let paused = false;
   let rafId = 0;
@@ -455,8 +466,8 @@ function setupTabScroller(tabs) {
   let lastScrollLeft = 0;
   let wrapping = false;
   let resumeTimer = 0;
+  let resizeTimer = 0;
   let groupMiddle = null;
-  let resizeRaf = 0;
 
   const autoAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -505,7 +516,6 @@ function setupTabScroller(tabs) {
     if (active) return;
     active = true;
 
-    // Remove buttons from the container, wrap in 3 groups.
     const track = document.createElement("div");
     track.className = "tabs-track";
 
@@ -525,10 +535,8 @@ function setupTabScroller(tabs) {
     tabs.replaceChildren(track);
     groupMiddle = groups[1];
 
-    // Enable scrolling.
     tabs.classList.add("tabs-carousel");
 
-    // Center on the middle group after layout.
     requestAnimationFrame(() => {
       const gw = groupWidth();
       if (gw > 0) jumpTo(gw);
@@ -543,15 +551,14 @@ function setupTabScroller(tabs) {
 
     stop();
     clearTimeout(resumeTimer);
-    clearTimeout(resizeRaf);
+    clearTimeout(resizeTimer);
 
     tabs.classList.remove("tabs-carousel");
     tabs.scrollLeft = 0;
 
-    // Restore the original buttons as direct children.
     const track = tabs.querySelector(".tabs-track");
     if (track) {
-      const original = buttons; // these are the real buttons, never cloned
+      const original = buttons;
       tabs.replaceChildren(...original);
     }
     groupMiddle = null;
@@ -567,7 +574,6 @@ function setupTabScroller(tabs) {
     rafId = 0;
   }
 
-  // ---- event listeners (attached once; behavior is gated by `active`) ----
   tabs.addEventListener("scroll", () => {
     if (!active || wrapping) return;
     const dx = tabs.scrollLeft - lastScrollLeft;
@@ -607,24 +613,21 @@ function setupTabScroller(tabs) {
     if (document.hidden) stop(); else start();
   });
 
-  // ---- resize: switch between static row and carousel as needed ----
   function sync() {
     const need = overflows();
     if (need && !active) buildCarousel();
     else if (!need && active) destroyCarousel();
     else if (active) {
-      // Layout changed but still overflowing — re-center to keep loop seamless.
       const gw = groupWidth();
       if (gw > 0) jumpTo(gw);
     }
   }
 
   window.addEventListener("resize", () => {
-    cancelAnimationFrame(resizeRaf);
-    resizeRaf = requestAnimationFrame(sync);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sync, 150);
   });
 
-  // Initial sync: wait a frame so fonts/layout are ready.
   requestAnimationFrame(sync);
 }
 
@@ -641,6 +644,7 @@ const demoUI = mountDemos();
 const diagramUI = mountDiagrams($("#diagramRoot"), diagrams, getTheme);
 setupTabScroller($("#demoTabs"));
 setupTabScroller($("#diagramRoot .tabs"));
+setupChipCarousel($("#projectFilters"));
 
 function setTheme(t) {
   const apply = () => {
@@ -665,7 +669,7 @@ const commands = () => [
 ];
 const palette = createPalette(commands);
 $("#openPalette").addEventListener("click", palette.open);
-$("#theme-toggle").addEventListener("click", toggleTheme);
+$("#themeBtn").addEventListener("click", toggleTheme);
 $("#kbdHint").textContent = isMac ? "⌘ K" : "Ctrl K";
 $$(".kbd-inline").forEach(k => { k.textContent = isMac ? "⌘ K" : "Ctrl K"; });
 
