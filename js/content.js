@@ -29,31 +29,31 @@ export const skills = [
 
 export const projects = [
   {
-    title: "AI-Powered Intelligence Scraper", tag: "LLM · automation",
+    title: "AI-Powered Intelligence Scraper", tag: "LLM · automation", category: "AI",
     desc: "A web scraper that extracts remote job listings with Playwright and uses Google Gemini to transform unstructured page content into structured job data.",
     stack: ["Python", "Playwright", "Chromium", "Google Gemini", "Pydantic", "Markdownify", "asyncio"],
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb" }],
   },
   {
-    title: "Motorcycle Rider, Helmet, and License Plate Detection with YOLO", tag: "computer vision",
+    title: "Motorcycle Rider, Helmet, and License Plate Detection with YOLO", tag: "computer vision", category: "AI",
     desc: "An end-to-end computer vision pipeline using YOLO11 to detect riders, license plates, and helmet compliance, enhanced with custom Albumentations preprocessing to improve generalization.",
     stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/CV_projects/blob/main/Helmet_Detection.ipynb" }],
   },
   {
-    title: "Document Tracking System", tag: "undergraduate thesis",
+    title: "Document Tracking System", tag: "undergraduate thesis", category: "Full stack",
     desc: "Secure document tracking and routing system with PDF annotation, digital signatures, QR-based tracking, and OTP authentication.",
     stack: ["PHP", "MySQL", "JavaScript", "jQuery", "Bootstrap", "LESS", "PDF.js", "TCPDF", "PHPMailer"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/DTS" }],
   },
   {
-    title: "Expense Tracker EMC", tag: "full stack",
+    title: "Expense Tracker EMC", tag: "full stack", category: "Full stack",
     desc: "Full-stack expense tracker for managing expenses, budgets, recurring payments, and spending insights.",
     stack: ["Next.js", "Django REST Framework", "PostgreSQL", "TypeScript", "TanStack Query", "Tailwind CSS", "Docker"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/expense-tracker-emc" }],
   },
   {
-    title: "Chatsky", tag: "real time",
+    title: "Chatsky", tag: "real time", category: "Full stack",
     desc: "Anonymous real-time chat with live messaging, reply context, and image sharing.",
     stack: ["Next.js", "NestJS", "Socket.IO", "PostgreSQL", "TypeORM", "Tailwind CSS", "Framer Motion"],
     links: [{ label: "GitHub", url: "https://github.com/Darwin575/chatsky" }],
