@@ -126,6 +126,8 @@ h1 { font-size: clamp(36px, 6vw, 58px); letter-spacing: -.02em; margin-bottom: 1
 
 /* ===== Tabs + panels + demo UI ===== */
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tabs-track, .tabs-group { display: contents; }
+.tabs-group[aria-hidden="true"] { display: none; }
 .tabs button { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px;
   cursor: pointer; font: 600 14px var(--sans); transition: color .2s, border-color .2s, background .2s; }
 .tabs button:hover { color: var(--text); border-color: var(--accent); }
@@ -247,11 +249,12 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
 @media (max-width: 860px) {
   .hero-grid, .demo-grid { grid-template-columns: 1fr; }
   .tabs {
-    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px;
-    scrollbar-width: none; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    display: block; overflow: hidden; padding-bottom: 6px;
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs button { flex: 0 0 auto; scroll-snap-align: start; }
+  .tabs-track { display: flex; width: max-content; animation: tabs-marquee var(--tabs-duration, 60s) linear infinite; will-change: transform; }
+  .tabs-group { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; padding-right: 6px; }
+  .tabs-group[aria-hidden="true"] { display: flex; }
+  .tabs button { flex: 0 0 auto; }
   .chatsky-demo { display: grid; gap: 16px; }
   .chatsky-layout { grid-template-columns: minmax(0, 1fr); }
   .chatsky-room { min-height: 480px; }
@@ -270,9 +273,17 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
   .viewer { height: 360px; }
 }
 
+@keyframes tabs-marquee { to { transform: translateX(-50%); } }
+
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .tabs-track { animation: none !important; }
+  .tabs-group[aria-hidden="true"] { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .tabs { overflow-x: auto; }
+  .tabs-track { width: auto; }
 }

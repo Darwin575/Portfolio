@@ -134,7 +134,7 @@ export function mountDiagrams(root, list, getTheme) {
   function select(id) {
     const item = list.find(d => d.id === id) || list[0];
     if (!item) return;
-    [...tabs.children].forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === item.id)));
+    $$("button", tabs).forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === item.id)));
     return load(item);
   }
 
