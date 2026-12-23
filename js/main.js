@@ -658,7 +658,7 @@ function setupTabScroller(tabs) {
     }
   }
 
-    let resizeTimer = 0;
+    
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(sync);
