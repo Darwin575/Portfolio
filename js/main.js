@@ -131,29 +131,173 @@ function setupMotion() {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 }
 
-function setupTabCarousel(tabs) {
-  const buttons = [...tabs.children];
+// ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
+// ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
+function setupTabScroller(tabs) {
+  if (!tabs) return;
+
+  // Speed in px per second. Lower = slower drift.
+  const SPEED = 28;
+  // ms of idle after manual interaction before auto-scroll resumes.
+  const RESUME_DELAY = 1200;
+
+  // Build a seamless loop with 3 copies so we can scroll in both
+  // directions and wrap without ever hitting the 0 or max edge.
+  const buttons = [...tabs.querySelectorAll(":scope > button")];
   if (!buttons.length) return;
 
   const track = document.createElement("div");
-  const firstGroup = document.createElement("div");
-  const loopGroup = document.createElement("div");
   track.className = "tabs-track";
-  firstGroup.className = "tabs-group";
-  loopGroup.className = "tabs-group";
-  loopGroup.setAttribute("aria-hidden", "true");
 
-  firstGroup.append(...buttons);
-  buttons.forEach(button => {
-    const clone = button.cloneNode(true);
-    clone.tabIndex = -1;
-    clone.addEventListener("click", () => button.click());
-    loopGroup.append(clone);
+  const groups = [0, 1, 2].map((i) => {
+    const g = document.createElement("div");
+    g.className = "tabs-group";
+    if (i !== 1) g.setAttribute("aria-hidden", "true");
+    buttons.forEach((btn) => {
+      const clone = btn.cloneNode(true);
+      clone.tabIndex = -1;
+      clone.addEventListener("click", () => btn.click());
+      g.append(clone);
+    });
+    return g;
   });
-  track.append(firstGroup, loopGroup);
+  track.append(...groups);
   tabs.replaceChildren(track);
-  const groupWidth = buttons.reduce((width, button) => width + button.getBoundingClientRect().width, 6 * buttons.length);
-  tabs.style.setProperty("--tabs-duration", `${Math.max(30, groupWidth / 18)}s`);
+
+  // Use the middle group as the "real" one.
+  const groupMiddle = groups[1];
+
+  // ---- auto-scroll state ----
+  let dir = 1;                 // +1 = right, -1 = left
+  let paused = false;
+  let rafId = 0;
+  let last = performance.now();
+
+  const autoAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function groupWidth() {
+    return groupMiddle.getBoundingClientRect().width;
+  }
+
+  // Center the viewport on the middle group once layout is ready.
+  function centerOnMiddle() {
+    const gw = groupWidth();
+    if (gw > 0) {
+      // Put the middle group's start at scrollLeft = gw.
+      tabs.scrollLeft = gw;
+    }
+  }
+
+  // Wait a frame so widths are measurable, then center.
+  requestAnimationFrame(() => {
+    centerOnMiddle();
+    lastScrollLeft = tabs.scrollLeft;
+  });
+
+  function tick(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+
+    if (autoAllowed && !paused) {
+      const gw = groupWidth();
+      if (gw > 0) {
+        tabs.scrollLeft += dir * SPEED * dt;
+
+        // Wrap: keep scrollLeft within [gw, 2*gw) so we always have
+        // one full group of buffer on both sides.
+        // If we drift past 2*gw, subtract gw (jump one group back).
+        // If we drift below gw, add gw (jump one group forward).
+        if (tabs.scrollLeft >= gw * 2) tabs.scrollLeft -= gw;
+        else if (tabs.scrollLeft < gw) tabs.scrollLeft += gw;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (rafId) return;
+    last = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  // ---- manual interaction ----
+  let resumeTimer = 0;
+  let lastScrollLeft = tabs.scrollLeft;
+
+  function scheduleResume() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      last = performance.now();
+      lastScrollLeft = tabs.scrollLeft;
+      paused = false;
+    }, RESUME_DELAY);
+  }
+
+  function pauseNow() {
+    paused = true;
+    scheduleResume();
+  }
+
+  // Observe scroll to detect direction from manual input.
+  tabs.addEventListener("scroll", () => {
+    const dx = tabs.scrollLeft - lastScrollLeft;
+    lastScrollLeft = tabs.scrollLeft;
+
+    const gw = groupWidth();
+    if (gw > 0) {
+      // If the user scrolled past the buffer zones, re-center them.
+      if (tabs.scrollLeft < gw * 0.5) {
+        tabs.scrollLeft += gw;
+        lastScrollLeft = tabs.scrollLeft;
+      } else if (tabs.scrollLeft > gw * 2.5) {
+        tabs.scrollLeft -= gw;
+        lastScrollLeft = tabs.scrollLeft;
+      }
+    }
+
+    if (paused) {
+      if (dx > 0.5) dir = 1;
+      else if (dx < -0.5) dir = -1;
+      scheduleResume();
+    }
+  }, { passive: true });
+
+  tabs.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      tabs.scrollLeft += e.deltaY;
+    }
+    pauseNow();
+  }, { passive: false });
+
+  tabs.addEventListener("pointerdown", pauseNow, { passive: true });
+  tabs.addEventListener("touchstart", pauseNow, { passive: true });
+
+  tabs.addEventListener("pointerenter", () => { paused = true; });
+  tabs.addEventListener("pointerleave", () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      last = performance.now();
+      lastScrollLeft = tabs.scrollLeft;
+      paused = false;
+    }, 200);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop(); else start();
+  });
+
+  // Re-center on resize so the loop stays seamless.
+  window.addEventListener("resize", () => {
+    centerOnMiddle();
+    lastScrollLeft = tabs.scrollLeft;
+  });
+
+  start();
 }
 
 document.addEventListener("pointermove", e => {
@@ -167,8 +311,8 @@ document.addEventListener("pointermove", e => {
 renderHero(); renderSkills(); renderProjects(); renderTimeline(); renderContact();
 const demoUI = mountDemos();
 const diagramUI = mountDiagrams($("#diagramRoot"), diagrams, getTheme);
-setupTabCarousel($("#demoTabs"));
-setupTabCarousel($("#diagramRoot .tabs"));
+setupTabScroller($("#demoTabs"));
+setupTabScroller($("#diagramRoot .tabs"));
 
 function setTheme(t) {
   const apply = () => {
