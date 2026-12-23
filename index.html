@@ -60,10 +60,19 @@
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" class="reveal">
     <div class="wrap">
       <h2 class="sec-title">Projects</h2>
+
+      <div class="project-controls">
+        <div class="chips" id="projectFilters" role="group" aria-label="Filter projects"></div>
+        <span class="project-count" id="projectCount"></span>
+      </div>
+
+      <div class="chips selected-filters" id="projectSelected" hidden aria-live="polite"></div>
+
       <div class="grid" id="projectGrid"></div>
+      <div class="show-more-wrap" id="projectShowMore"></div>
     </div>
   </section>
 
