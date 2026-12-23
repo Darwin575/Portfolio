@@ -246,6 +246,13 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .hero-grid, .demo-grid { grid-template-columns: 1fr; }
+  .tabs {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px;
+    scrollbar-width: none; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; scroll-snap-align: start; }
+  .chatsky-demo { display: grid; gap: 16px; }
   .chatsky-layout { grid-template-columns: minmax(0, 1fr); }
   .chatsky-room { min-height: 480px; }
   .chatsky-side { gap: 12px; }
