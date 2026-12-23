@@ -64,9 +64,24 @@ kbd, .kbd-inline {
   color: var(--muted); padding: 6px 10px; border-radius: 10px; cursor: pointer; font: 13px var(--sans); transition: border-color .2s, transform .15s; }
 .kbd-btn:hover { border-color: var(--accent); color: var(--text); }
 .kbd-btn:active, .btn:active, .icon-btn:active { transform: scale(.97); }
-.icon-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); width: 36px; height: 34px;
-  border-radius: 10px; cursor: pointer; font-size: 16px; transition: border-color .2s, transform .15s; }
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
 .icon-btn:hover { border-color: var(--accent); }
+
+/* Icon swap — dark shows sun, light shows moon */
+:root[data-theme="dark"]  .icon-btn .icon-moon { display: none; }
+:root[data-theme="light"] .icon-btn .icon-sun  { display: none; }
 
 /* ===== Hero ===== */
 .hero { padding: 72px 0 40px; }
