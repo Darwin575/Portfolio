@@ -75,7 +75,7 @@ export const experience = [
     bullets: ["Improved an internal Learning Management System with Google Apps Script."],
   },
   {
-    title: "B.S. Computer Science", org: "University of Science and Technology of Southern Philippines, Alubijid", meta: "2025",
+    title: "B.S. Computer Science", org: "University of Science and Technology of Southern Philippines, Alubijid", orgUrl: "https://www.ustp.edu.ph/alubijid/", meta: "2025",
     bullets: ["Scholar / Dean's List, 5 terms."],
   },
 ];
