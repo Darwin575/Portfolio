@@ -58,12 +58,302 @@ function renderSkills() {
     h("h3", null, g.group), h("div", { class: "chips" }, g.items.map(i => h("span", { class: "chip" }, i))))));
 }
 
-function renderProjects() {
-  $("#projectGrid").append(...projects.map(p => h("article", { class: "card" },
+function projectCard(p) {
+  return h("article", { class: "card" },
     h("div", { class: "card-top" }, h("h3", null, p.title), h("span", { class: "tag" }, p.tag)),
     h("p", null, p.desc),
     h("div", { class: "chips" }, p.stack.map(s => h("span", { class: "chip" }, s))),
-    h("div", { class: "links-row" }, p.links.map(l => h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label + " ↗"))))));
+    h("div", { class: "links-row" }, p.links.map(l => h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label + " ↗"))));
+}
+
+// Derived from projects — every distinct `category` becomes a chip.
+function projectCategories() {
+  return [...new Set(projects.map(p => p.category).filter(Boolean))].sort();
+}
+
+let projectFilters = new Set();
+let projectExpanded = false;
+const isMobile = () => matchMedia("(max-width: 860px)").matches;
+const projectPageSize = () => (isMobile() ? 3 : 6);
+
+function projectMatches(p) {
+  if (projectFilters.size === 0) return true;
+  return projectFilters.has(p.category);
+}
+
+// ---- chip carousel (auto-scrolls only when chips overflow) ----
+function setupChipCarousel(tabs) {
+  if (!tabs) return;
+
+  const SPEED = 28;
+  const RESUME_DELAY = 1200;
+
+  let buttons = [];
+  const refreshButtons = () => { buttons = [...tabs.querySelectorAll(":scope > button")]; };
+
+  function overflows() {
+    if (!buttons.length) return false;
+    const cs = getComputedStyle(tabs);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
+                + gap * Math.max(0, buttons.length - 1);
+    return total > tabs.clientWidth + 1;
+  }
+
+  let active = false;
+  let dir = 1;
+  let paused = false;
+  let rafId = 0;
+  let last = 0;
+  let lastScrollLeft = 0;
+  let wrapping = false;
+  let resumeTimer = 0;
+  let groupMiddle = null;
+  let resizeRaf = 0;
+
+  const autoAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const groupWidth = () => groupMiddle ? groupMiddle.getBoundingClientRect().width : 0;
+
+  function jumpTo(x) {
+    wrapping = true;
+    tabs.scrollLeft = x;
+    lastScrollLeft = tabs.scrollLeft;
+    requestAnimationFrame(() => { wrapping = false; });
+  }
+
+  function tick(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+    if (autoAllowed && !paused && !wrapping) {
+      const gw = groupWidth();
+      if (gw > 0) {
+        const next = tabs.scrollLeft + dir * SPEED * dt;
+        if (next >= gw * 1.95) jumpTo(next - gw);
+        else if (next <= gw * 0.05) jumpTo(next + gw);
+        else tabs.scrollLeft = next;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function scheduleResume() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      last = performance.now();
+      lastScrollLeft = tabs.scrollLeft;
+      paused = false;
+    }, RESUME_DELAY);
+  }
+  const pauseNow = () => { paused = true; scheduleResume(); };
+
+  function buildCarousel() {
+    if (active) return;
+    active = true;
+    refreshButtons();
+
+    const track = document.createElement("div");
+    track.className = "tabs-track";
+    const groups = [0, 1, 2].map((i) => {
+      const g = document.createElement("div");
+      g.className = "tabs-group";
+      if (i !== 1) g.setAttribute("aria-hidden", "true");
+      buttons.forEach((btn) => {
+        const clone = btn.cloneNode(true);
+        clone.tabIndex = -1;
+        clone.addEventListener("click", () => btn.click());
+        g.append(clone);
+      });
+      return g;
+    });
+    track.append(...groups);
+    tabs.replaceChildren(track);
+    groupMiddle = groups[1];
+    tabs.classList.add("tabs-carousel");
+
+    requestAnimationFrame(() => {
+      const gw = groupWidth();
+      if (gw > 0) jumpTo(gw);
+      last = performance.now();
+      start();
+    });
+  }
+
+  function destroyCarousel() {
+    if (!active) return;
+    active = false;
+    stop();
+    clearTimeout(resumeTimer);
+    clearTimeout(resizeRaf);
+    tabs.classList.remove("tabs-carousel");
+    tabs.scrollLeft = 0;
+    groupMiddle = null;
+  }
+
+  function start() {
+    if (rafId) return;
+    last = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+  function stop() { cancelAnimationFrame(rafId); rafId = 0; }
+
+  tabs.addEventListener("scroll", () => {
+    if (!active || wrapping) return;
+    const dx = tabs.scrollLeft - lastScrollLeft;
+    lastScrollLeft = tabs.scrollLeft;
+    if (paused) {
+      if (dx > 0.5) dir = 1;
+      else if (dx < -0.5) dir = -1;
+      scheduleResume();
+    }
+  }, { passive: true });
+
+  tabs.addEventListener("wheel", (e) => {
+    if (!active) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      tabs.scrollLeft += e.deltaY;
+    }
+    pauseNow();
+  }, { passive: false });
+
+  tabs.addEventListener("pointerdown", () => { if (active) pauseNow(); }, { passive: true });
+  tabs.addEventListener("touchstart", () => { if (active) pauseNow(); }, { passive: true });
+
+  tabs.addEventListener("pointerenter", () => { if (active) paused = true; });
+  tabs.addEventListener("pointerleave", () => {
+    if (!active) return;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      last = performance.now();
+      lastScrollLeft = tabs.scrollLeft;
+      paused = false;
+    }, 200);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!active) return;
+    if (document.hidden) stop(); else start();
+  });
+
+  function sync() {
+    const hasTrack = !!tabs.querySelector(":scope > .tabs-track");
+    if (active && !hasTrack) { active = false; groupMiddle = null; }
+    if (!active) refreshButtons();
+    const need = overflows();
+    if (need && !active) buildCarousel();
+    else if (!need && active) destroyCarousel();
+    else if (active) {
+      const gw = groupWidth();
+      if (gw > 0) jumpTo(gw);
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(sync);
+  });
+
+  tabs._syncCarousel = sync;
+  requestAnimationFrame(sync);
+}
+
+// ---- render ----
+function renderProjectFilters() {
+  const filtersEl = $("#projectFilters");
+  if (!filtersEl) return;
+
+  // Chips shown = categories NOT currently selected.
+  const remaining = projectCategories().filter(c => !projectFilters.has(c));
+
+  // Skip rebuild if the strip already shows exactly these tags
+  // (keeps the carousel DOM intact across unrelated re-renders).
+  const current = [...filtersEl.querySelectorAll(":scope > button")].map(b => b.dataset.tag);
+  const same = current.length === remaining.length && current.every((t, i) => t === remaining[i]);
+  if (same) return;
+
+  filtersEl.replaceChildren();
+
+  remaining.forEach(tag => {
+    const btn = h("button", { class: "chip", type: "button" }, tag);
+    btn.dataset.tag = tag;
+    btn.addEventListener("click", () => {
+      projectFilters.add(tag);
+      projectExpanded = false;
+      renderProjects();
+    });
+    filtersEl.append(btn);
+  });
+
+  if (typeof filtersEl._syncCarousel === "function") {
+    requestAnimationFrame(() => filtersEl._syncCarousel());
+  }
+}
+
+function renderSelectedFilters() {
+  const bar = $("#projectSelected");
+  if (!bar) return;
+  bar.replaceChildren();
+
+  if (projectFilters.size === 0) { bar.hidden = true; return; }
+  bar.hidden = false;
+
+  [...projectFilters].sort().forEach(tag => {
+    const pill = h("button", { class: "filter-pill", type: "button", "aria-label": `Remove ${tag} filter` },
+      tag, " ", h("span", { "aria-hidden": "true" }, "×"));
+    pill.addEventListener("click", () => {
+      projectFilters.delete(tag);
+      projectExpanded = false;
+      renderProjects();
+    });
+    bar.append(pill);
+  });
+
+  const clear = h("button", { class: "filter-clear", type: "button" }, "Clear all");
+  clear.addEventListener("click", () => {
+    projectFilters.clear();
+    projectExpanded = false;
+    renderProjects();
+  });
+  bar.append(clear);
+}
+
+function renderProjects() {
+  const grid = $("#projectGrid");
+  const countEl = $("#projectCount");
+  const showMoreWrap = $("#projectShowMore");
+  if (!grid) return;
+
+  const list = projects.filter(projectMatches);
+  const size = projectPageSize();
+  const shown = projectExpanded ? list : list.slice(0, size);
+
+  grid.replaceChildren(...shown.map(projectCard));
+  if (list.length === 0) {
+    grid.append(h("div", { class: "empty" }, "No projects match the selected tags."));
+  }
+
+  if (countEl) {
+    countEl.textContent = list.length === 0
+      ? ""
+      : `Showing ${shown.length} of ${list.length}`;
+  }
+
+  if (showMoreWrap) {
+    showMoreWrap.replaceChildren();
+    if (list.length > size) {
+      const btn = h("button", { class: "btn", type: "button" },
+        projectExpanded ? "Show fewer" : `Show all ${list.length} projects`);
+      btn.addEventListener("click", () => {
+        projectExpanded = !projectExpanded;
+        renderProjects();
+      });
+      showMoreWrap.append(btn);
+    }
+  }
+
+  renderProjectFilters();
+  renderSelectedFilters();
 }
 
 function renderTimeline() {
@@ -382,6 +672,27 @@ $$(".kbd-inline").forEach(k => { k.textContent = isMac ? "⌘ K" : "Ctrl K"; });
 setupMotion();
 typeTerminal();
 loadRepos();
+
+// Mobile: tap a project card to expand/collapse its details.
+$("#projectGrid")?.addEventListener("click", (e) => {
+  if (!isMobile()) return;
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".card");
+  if (!card) return;
+  card.classList.toggle("expanded");
+});
+
+// Re-render projects when crossing the mobile breakpoint so the default
+// count switches 3 ↔ 6 and "show all" resets.
+let wasMobile = isMobile();
+window.addEventListener("resize", () => {
+  const now = isMobile();
+  if (now !== wasMobile) {
+    wasMobile = now;
+    projectExpanded = false;
+    renderProjects();
+  }
+});
 
 // Deep links: #demo-hmac, #demo-paging, #diagram-scraper ...
 const hash = location.hash.slice(1);
