@@ -62,11 +62,12 @@ export const projects = [
 
 export const experience = [
   {
-    title: "Web Developer", org: "CyTech International", meta: "Sept 2025 – Apr 2026",
+    title: "Web Developer", org: "CyTech International", orgUrl: "https://www.cytechint.com/", meta: "Sept 2025 – Apr 2026",
     bullets: [
-      "Built REST APIs in Python and Rust and the dashboards that show their data.",
-      "Wrote Elasticsearch queries and scheduled jobs for reports and record syncing.",
-      "Traced live problems through logs, fixed them, and wrote down what changed.",
+       "Owned full stack features from API to screen on weekly releases, solo or paired with one other developer: Python and Rust APIs plus the React and Next.js interfaces, with manager code review before each merge.",
+       "Replaced 7 separate API calls on every page load of a live view with a consolidated endpoint, so it stayed fast and fully live without relying on caching. Flagged missing API contracts early or built the endpoint myself.",
+       "Built Elasticsearch 8 queries and scheduled jobs that compare our records with external provider data, close stale entries, and backfill missing history.",
+       "Traced a silent data loss, some customers' records missing from reports, to inconsistent naming patterns across sources and fixed it at the root. Tested edge cases before merging and watched each release after deploy.",
     ],
   },
   {
