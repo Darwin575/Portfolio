@@ -91,14 +91,20 @@ function setupChipCarousel(tabs) {
   let buttons = [];
   const refreshButtons = () => { buttons = [...tabs.querySelectorAll(":scope > button")]; };
 
+  function rowWidth(scopeEl) {
+    const kids = [...scopeEl.children];
+    if (!kids.length) return 0;
+    const cs = getComputedStyle(scopeEl);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    return kids.reduce((w, el) => w + el.getBoundingClientRect().width, 0)
+         + gap * Math.max(0, kids.length - 1);
+  }
+
   function overflows() {
     if (!buttons.length) return false;
     if (active) {
-      const cs = getComputedStyle(tabs);
-      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
-      const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
-                  + gap * Math.max(0, buttons.length - 1);
-      return total > tabs.clientWidth + 1;
+      if (!groupMiddle) return true;
+      return rowWidth(groupMiddle) > tabs.clientWidth + 1;
     }
     const tops = buttons.map(b => Math.round(b.getBoundingClientRect().top));
     return new Set(tops).size > 1;
@@ -186,11 +192,16 @@ function setupChipCarousel(tabs) {
   function destroyCarousel() {
     if (!active) return;
     active = false;
+
     stop();
     clearTimeout(resumeTimer);
     clearTimeout(resizeRaf);
+
     tabs.classList.remove("tabs-carousel");
     tabs.scrollLeft = 0;
+
+    // Restore the original buttons as direct children.
+    if (buttons.length) tabs.replaceChildren(...buttons);
     groupMiddle = null;
   }
 
@@ -436,7 +447,9 @@ function setupTabScroller(tabs) {
   const SPEED = 28;            // px per second
   const RESUME_DELAY = 1200;   // ms idle before auto-resume
 
-  const buttons = [...tabs.querySelectorAll(":scope > button")];
+  let buttons = [];
+  const refreshButtons = () => { buttons = [...tabs.querySelectorAll(":scope > button")]; };
+  refreshButtons();
   if (!buttons.length) return;
 
     // ---- overflow detection ----
@@ -446,11 +459,11 @@ function setupTabScroller(tabs) {
   function overflows() {
     if (!buttons.length) return false;
     if (active) {
-      const cs = getComputedStyle(tabs);
-      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
-      const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
-                  + gap * Math.max(0, buttons.length - 1);
-      return total > tabs.clientWidth + 1;
+    // Compare ONE group's width to the container — same unit as the
+    // inactive wrap test, and immune to the 3x track width.
+      const gw = groupWidth();
+      if (gw > 0) return gw > tabs.clientWidth + 1;
+      return true; // not measured yet → stay active, don't flicker
     }
     const tops = buttons.map(b => Math.round(b.getBoundingClientRect().top));
     return new Set(tops).size > 1;
@@ -618,22 +631,35 @@ function setupTabScroller(tabs) {
   });
 
   // ---- resize: switch between static row and carousel as needed ----
+  let syncing = false;
   function sync() {
-    const need = overflows();
-    if (need && !active) buildCarousel();
-    else if (!need && active) destroyCarousel();
-    else if (active) {
-      // Layout changed but still overflowing — re-center to keep loop seamless.
-      const gw = groupWidth();
-      if (gw > 0) jumpTo(gw);
+    if (syncing) return;
+    syncing = true;
+    try {
+    // If the track vanished (DOM rebuilt by mountDemos/mountDiagrams),
+    // reset state so overflows() uses the wrap test on real buttons.
+      const hasTrack = !!tabs.querySelector(":scope > .tabs-track");
+      if (active && !hasTrack) { active = false; groupMiddle = null; }
+
+    // Re-query real buttons whenever inactive — mountDemos/mountDiagrams
+    // rebuild tab DOM after the first rAF, so the captured `buttons`
+    // array goes stale (detached nodes → zero rects → wrong overflows()).
+      if (!active) refreshButtons();
+
+      const need = overflows();
+      if (need && !active) buildCarousel();
+      else if (!need && active) destroyCarousel();
+      else if (active) {
+        const gw = groupWidth();
+        if (gw > 0) jumpTo(gw);
+      }
+    } finally {
+      requestAnimationFrame(() => { syncing = false; });
     }
   }
 
     let resizeTimer = 0;
   window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(sync, 150);
-  });window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(sync);
   });
