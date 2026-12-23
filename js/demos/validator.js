@@ -87,7 +87,7 @@ export function mount(root) {
     h("div", null, field("schema (type, required, min, max, minLength, enum, default)", schemaIn)),
     h("div", null, field("records (like messy scraper output)", recsIn))),
     h("div", { class: "row" }, h("label", null, lax, " lax mode (coerce “349.50” to 349.5 and “yes” to true, like Pydantic's default)")),
-    summary, h("div", { style: "margin-top:12px" }, list),
+    summary, h("div", { class: "demo-list-spaced" }, list),
     h("div", { class: "field" }, h("label", null, "clean output (valid records only)"), clean),
     h("p", { class: "note" }, "Edit either box. This mirrors how my scraper checks LLM output before saving it. It is a small JavaScript validator in the style of Pydantic, not Pydantic itself."));
   run();

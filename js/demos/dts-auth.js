@@ -153,7 +153,7 @@ export function mount(root) {
         h("h3", null, "1. Login API"),
         h("p", { class: "muted" }, "The DTS login endpoint validates the session CSRF token, checks the password, then starts the email OTP step."),
         field("demo email", loginEmail), field("demo password", loginPassword), loginBtn, loginResult,
-        h("div", { class: "field", style: "margin-top:12px" }, h("label", null, "request"), loginRequest),
+        h("div", { class: "field field-spaced" }, h("label", null, "request"), loginRequest),
         h("div", { class: "field" }, h("label", null, "response"), loginResponse)),
       h("div", null,
         h("h3", null, "2. Verify OTP API"),
@@ -161,7 +161,7 @@ export function mount(root) {
         field("six-digit demo code", otpInput),
         h("div", { class: "row" }, verifyBtn, resetBtn, otpExpiry),
         otpResult,
-        h("div", { class: "field", style: "margin-top:12px" }, h("label", null, "request"), otpRequest),
+        h("div", { class: "field field-spaced" }, h("label", null, "request"), otpRequest),
         h("div", { class: "field" }, h("label", null, "response"), otpResponse))),
     h("p", { class: "note" }, "The browser only simulates the endpoint responses. In DTS, password checks, OTP storage, attempt limits, CSRF validation, and session changes happen on the PHP server."));
 }

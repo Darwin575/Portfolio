@@ -26,7 +26,7 @@ export function mount(root) {
   const eventLog = h("pre", { class: "code" }, "Connect → GET /chat/messages → listen for activeUsers and msgToClient");
   const sendButton = h("button", { class: "btn primary", type: "button" }, "Send message");
   const replyText = h("span");
-  const cancelReply = h("button", { class: "icon-btn", type: "button", "aria-label": "Cancel reply", style: "width:30px;height:30px" }, "×");
+  const cancelReply = h("button", { class: "icon-btn chatsky-cancel", type: "button", "aria-label": "Cancel reply" }, "×");
 
   function recordEvent(event, payload) {
     eventLog.textContent = `${event}\n${JSON.stringify(payload, null, 2)}\n\n${eventLog.textContent}`;
@@ -133,14 +133,14 @@ export function mount(root) {
     h("div", { class: "panel" },
       h("div", { class: "card-top" },
         h("div", null, h("h3", null, "Chatsky · The Void"),
-          h("p", { class: "muted", style: "margin:4px 0 0" }, "Anonymous real-time room")),
+          h("p", { class: "muted chatsky-subtitle" }, "Anonymous real-time room")),
         h("span", { class: "tag" }, "Local simulation")),
       h("p", { class: "note" }, "Try sending a message or replying to one. This demo simulates Chatsky's Socket.IO flow in your browser; it does not connect to a live server or save messages.")),
     h("div", { class: "chatsky-layout" },
       h("section", { class: "panel chatsky-room", "aria-label": "Chat room" },
         h("div", { class: "chatsky-room-head" },
           h("div", null, h("strong", null, "The Void"), h("span", { class: "chatsky-status" }, "● connected")),
-          h("span", { class: "muted", style: "font:12px var(--mono)" }, "Socket.IO demo")),
+          h("span", { class: "muted chatsky-detail" }, "Socket.IO demo")),
         messageList,
         replyBar,
         h("div", { class: "chatsky-compose" },

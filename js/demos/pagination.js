@@ -93,6 +93,6 @@ export function mount(root) {
     h("div", null, h("h3", null, "2. search_after"),
       h("p", { class: "muted" }, "Each page asks for “documents after the last one I saw”, so there is no 10,000 limit."),
       field("page size", pageSel), field("safety limit (stop after this many)", limitIn), afterBtn, barWrap)),
-    result, h("div", { class: "field", style: "margin-top:12px" }, h("label", null, "log"), log),
+    result, h("div", { class: "field field-spaced" }, h("label", null, "log"), log),
     h("p", { class: "note" }, "Simulation: 25,000 generated documents in memory, sorted by timestamp then id. No server is involved."));
 }

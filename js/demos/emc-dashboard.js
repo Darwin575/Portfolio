@@ -94,7 +94,7 @@ export function mount(root) {
     h("option", { value: "over" }, "Over budget"),
     h("option", { value: "no-budget" }, "No budget set"),
   ]);
-  const result = h("div", { class: "grid", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))" });
+  const result = h("div", { class: "grid emc-results" });
   const response = h("pre", { class: "code" });
   const statusText = {
     on_track: "On track",
@@ -112,43 +112,43 @@ export function mount(root) {
       h("p", null, data.budget.amount == null
         ? "Set a monthly budget to track spending against a limit."
         : `${money(data.budget.spent)} spent of ${money(data.budget.amount)}`),
-      data.budget.amount == null ? null : h("div", { class: "bar" }, h("i", { style: `width:${progressWidth}%` })),
-      h("div", { class: "muted", style: "font:12px var(--mono)" },
+      data.budget.amount == null ? null : h("div", { class: "bar" }, h("i", { class: "emc-progress", style: `--progress:${progressWidth}%` })),
+      h("div", { class: "muted emc-meta" },
         data.budget.remaining == null
           ? "Budget remaining: —"
           : `${money(data.budget.remaining)} remaining · ${utilization}% used`));
 
     const spendingCard = h("article", { class: "card" },
       h("div", { class: "card-top" }, h("h3", null, "Month-to-date"), h("span", { class: "tag" }, `${data.spending.transaction_count} transactions`)),
-      h("p", { style: "font-size:26px;font-weight:700;color:var(--text);margin:8px 0" }, money(data.spending.total_this_month)),
-      h("div", { class: "muted", style: "font:12px var(--mono)" },
+      h("p", { class: "emc-total" }, money(data.spending.total_this_month)),
+      h("div", { class: "muted emc-meta" },
         `${money(data.spending.daily_average)} average per day · ${money(data.spending.total_this_week)} this week`));
 
     const compareCard = h("article", { class: "card" },
       h("div", { class: "card-top" }, h("h3", null, "vs. last month"),
         h("span", { class: "tag" }, data.comparison.trend === "up" ? "Spending up" : data.comparison.trend === "down" ? "Spending down" : "No change")),
-      h("p", { style: "font-size:26px;font-weight:700;color:var(--text);margin:8px 0" },
+      h("p", { class: "emc-total" },
         `${data.comparison.change_percent > 0 ? "+" : ""}${data.comparison.change_percent}%`),
-      h("div", { class: "muted", style: "font:12px var(--mono)" },
+      h("div", { class: "muted emc-meta" },
         `${money(data.comparison.last_month_total)} last month · ${data.comparison.change_amount > 0 ? "+" : ""}${money(data.comparison.change_amount)} change`));
 
     const categoryCard = h("article", { class: "card" },
       h("div", { class: "card-top" }, h("h3", null, "Top category"), h("span", { class: "tag" }, `${data.top_category.percentage}%`)),
-      h("p", { style: "font-size:20px;font-weight:700;color:var(--text);margin:8px 0" }, data.top_category.name),
-      h("div", { class: "muted", style: "font:12px var(--mono)" },
+      h("p", { class: "emc-category-total" }, data.top_category.name),
+      h("div", { class: "muted emc-meta" },
         `${money(data.top_category.amount)} · ${data.top_category.transaction_count} transactions`));
 
     const categoriesCard = h("article", { class: "card" },
       h("h3", null, "Spending by category"),
-      ...data.categories.map(category => h("div", { style: "margin-top:12px" },
-        h("div", { style: "display:flex;justify-content:space-between;gap:8px;font-size:13px" },
+      ...data.categories.map(category => h("div", { class: "emc-category-row" },
+        h("div", { class: "emc-category-labels" },
           h("span", null, category.name), h("span", { class: "muted" }, money(category.amount))),
-        h("div", { class: "bar" }, h("i", { style: `width:${category.percentage}%;background:${category.color_code}` })))));
+        h("div", { class: "bar" }, h("i", { class: "emc-progress emc-category-progress", style: `--progress:${category.percentage}%;--progress-color:${category.color_code}` })))));
 
     const recentCard = h("article", { class: "card" },
       h("h3", null, "Recent expenses"),
-      ...data.recent_expenses.map(expense => h("div", { style: "display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)" },
-        h("div", null, h("div", null, expense.title), h("div", { class: "muted", style: "font-size:12px" }, `${expense.category} · ${expense.date}`)),
+      ...data.recent_expenses.map(expense => h("div", { class: "emc-expense-row" },
+        h("div", null, h("div", null, expense.title), h("div", { class: "muted emc-expense-description" }, `${expense.category} · ${expense.date}`)),
         h("strong", null, money(expense.amount)))));
 
     result.replaceChildren(spendingCard, budgetCard, compareCard, categoryCard, categoriesCard, recentCard);
@@ -164,7 +164,7 @@ export function mount(root) {
     h("div", { class: "panel" },
       h("div", { class: "card-top" },
         h("div", null, h("h3", null, "EMC dashboard summary"),
-          h("p", { class: "muted", style: "margin:4px 0 0" }, "GET /api/dashboard/summary/")),
+          h("p", { class: "muted emc-endpoint" }, "GET /api/dashboard/summary/")),
         h("span", { class: "tag" }, "Sample response")),
       h("p", { class: "note" }, "Local simulation using the EMC API response shape. It does not call the live backend or access personal expense data."),
       h("div", { class: "row" }, h("label", { for: scenarioSelect.id }, "Scenario"), scenarioSelect)),

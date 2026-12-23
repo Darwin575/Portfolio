@@ -69,7 +69,7 @@ export function mount(root) {
   const field = (label, control) => h("div", { class: "field" }, h("label", { for: control.id }, label), control);
   root.append(h("div", { class: "demo-grid" },
     h("div", null, h("h3", null, "Sender"), field("shared secret", secret), field("method", method), field("path", path), field("body", body), signBtn,
-      h("div", { class: "field", style: "margin-top:12px" }, h("label", null, "headers sent"), headers)),
+      h("div", { class: "field field-spaced" }, h("label", null, "headers sent"), headers)),
     h("div", null, h("h3", null, "Receiver"), field("body it received (edit it to tamper)", rBody), field("receiver's secret", rSecret),
       h("div", { class: "field" }, h("label", { for: "hm-delay" }, "request arrives later by"), h("div", { class: "row" }, delay, delayLabel)), verifyBtn, result)),
     h("p", { class: "note" }, "Signature = HMAC-SHA256(secret, timestamp + method + path + body). Computed in your browser with the Web Crypto API."));
