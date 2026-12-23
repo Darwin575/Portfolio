@@ -11,6 +11,7 @@ const makeToken = () => [...crypto.getRandomValues(new Uint8Array(16))]
   .map(byte => byte.toString(16).padStart(2, "0")).join("");
 
 export function mount(root) {
+  root.classList.add("dts-auth-demo");
   const csrfToken = makeToken();
   let otpCsrfToken = "";
   let otpIssuedAt = 0;

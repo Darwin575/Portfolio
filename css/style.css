@@ -220,6 +220,10 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .hero-grid, .demo-grid { grid-template-columns: 1fr; }
+  .emc-dashboard-demo, .dts-auth-demo { display: grid; gap: 16px; }
+  .emc-dashboard-demo > .panel > .card-top { flex-wrap: wrap; }
+  .emc-dashboard-demo > .panel > .card-top > :first-child { min-width: 0; flex: 1 1 180px; }
+  .emc-dashboard-demo > .panel > .card-top > .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .links { display: none; }
   .kbd-text { display: none; }
   .skill-row { grid-template-columns: 1fr; gap: 4px; }
