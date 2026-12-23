@@ -133,85 +133,138 @@ function setupMotion() {
 
 // ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
 // ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
+// ---------- tab auto-scroll (marquee) with bidirectional manual override ----------
+// Only activates when tabs overflow their container. On wide viewports where
+// every tab fits in a single row, no marquee, no scroll — just a static row.
 function setupTabScroller(tabs) {
   if (!tabs) return;
 
-  // Speed in px per second. Lower = slower drift.
-  const SPEED = 28;
-  // ms of idle after manual interaction before auto-scroll resumes.
-  const RESUME_DELAY = 1200;
+  const SPEED = 28;            // px per second
+  const RESUME_DELAY = 1200;   // ms idle before auto-resume
 
-  // Build a seamless loop with 3 copies so we can scroll in both
-  // directions and wrap without ever hitting the 0 or max edge.
   const buttons = [...tabs.querySelectorAll(":scope > button")];
   if (!buttons.length) return;
 
-  const track = document.createElement("div");
-  track.className = "tabs-track";
+  // ---- overflow detection ----
+  // Tabs overflow if their combined width (plus gaps) exceeds the container.
+  function overflows() {
+    const cs = getComputedStyle(tabs);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    const total = buttons.reduce((w, b) => w + b.getBoundingClientRect().width, 0)
+                + gap * Math.max(0, buttons.length - 1);
+    // 1px tolerance for rounding.
+    return total > tabs.clientWidth + 1;
+  }
 
-  const groups = [0, 1, 2].map((i) => {
-    const g = document.createElement("div");
-    g.className = "tabs-group";
-    if (i !== 1) g.setAttribute("aria-hidden", "true");
-    buttons.forEach((btn) => {
-      const clone = btn.cloneNode(true);
-      clone.tabIndex = -1;
-      clone.addEventListener("click", () => btn.click());
-      g.append(clone);
-    });
-    return g;
-  });
-  track.append(...groups);
-  tabs.replaceChildren(track);
-
-  // Use the middle group as the "real" one.
-  const groupMiddle = groups[1];
-
-  // ---- auto-scroll state ----
-  let dir = 1;                 // +1 = right, -1 = left
+  // ---- carousel state ----
+  let active = false;          // is the carousel currently built & running?
+  let dir = 1;
   let paused = false;
   let rafId = 0;
-  let last = performance.now();
+  let last = 0;
+  let lastScrollLeft = 0;
+  let wrapping = false;
+  let resumeTimer = 0;
+  let groupMiddle = null;
+  let resizeRaf = 0;
 
   const autoAllowed = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function groupWidth() {
-    return groupMiddle.getBoundingClientRect().width;
+    return groupMiddle ? groupMiddle.getBoundingClientRect().width : 0;
   }
 
-  // Center the viewport on the middle group once layout is ready.
-  function centerOnMiddle() {
-    const gw = groupWidth();
-    if (gw > 0) {
-      // Put the middle group's start at scrollLeft = gw.
-      tabs.scrollLeft = gw;
-    }
-  }
-
-  // Wait a frame so widths are measurable, then center.
-  requestAnimationFrame(() => {
-    centerOnMiddle();
+  function jumpTo(x) {
+    wrapping = true;
+    tabs.scrollLeft = x;
     lastScrollLeft = tabs.scrollLeft;
-  });
+    requestAnimationFrame(() => { wrapping = false; });
+  }
 
   function tick(now) {
     const dt = (now - last) / 1000;
     last = now;
 
-    if (autoAllowed && !paused) {
+    if (autoAllowed && !paused && !wrapping) {
       const gw = groupWidth();
       if (gw > 0) {
-        tabs.scrollLeft += dir * SPEED * dt;
-
-        // Wrap: keep scrollLeft within [gw, 2*gw) so we always have
-        // one full group of buffer on both sides.
-        // If we drift past 2*gw, subtract gw (jump one group back).
-        // If we drift below gw, add gw (jump one group forward).
-        if (tabs.scrollLeft >= gw * 2) tabs.scrollLeft -= gw;
-        else if (tabs.scrollLeft < gw) tabs.scrollLeft += gw;
+        const next = tabs.scrollLeft + dir * SPEED * dt;
+        if (next >= gw * 1.95) jumpTo(next - gw);
+        else if (next <= gw * 0.05) jumpTo(next + gw);
+        else tabs.scrollLeft = next;
       }
     }
     rafId = requestAnimationFrame(tick);
+  }
+
+  function scheduleResume() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      last = performance.now();
+      lastScrollLeft = tabs.scrollLeft;
+      paused = false;
+    }, RESUME_DELAY);
+  }
+  function pauseNow() {
+    paused = true;
+    scheduleResume();
+  }
+
+  // ---- carousel build / teardown ----
+  function buildCarousel() {
+    if (active) return;
+    active = true;
+
+    // Remove buttons from the container, wrap in 3 groups.
+    const track = document.createElement("div");
+    track.className = "tabs-track";
+
+    const groups = [0, 1, 2].map((i) => {
+      const g = document.createElement("div");
+      g.className = "tabs-group";
+      if (i !== 1) g.setAttribute("aria-hidden", "true");
+      buttons.forEach((btn) => {
+        const clone = btn.cloneNode(true);
+        clone.tabIndex = -1;
+        clone.addEventListener("click", () => btn.click());
+        g.append(clone);
+      });
+      return g;
+    });
+    track.append(...groups);
+    tabs.replaceChildren(track);
+    groupMiddle = groups[1];
+
+    // Enable scrolling.
+    tabs.classList.add("tabs-carousel");
+
+    // Center on the middle group after layout.
+    requestAnimationFrame(() => {
+      const gw = groupWidth();
+      if (gw > 0) jumpTo(gw);
+      last = performance.now();
+      start();
+    });
+  }
+
+  function destroyCarousel() {
+    if (!active) return;
+    active = false;
+
+    stop();
+    clearTimeout(resumeTimer);
+    clearTimeout(resizeRaf);
+
+    tabs.classList.remove("tabs-carousel");
+    tabs.scrollLeft = 0;
+
+    // Restore the original buttons as direct children.
+    const track = tabs.querySelector(".tabs-track");
+    if (track) {
+      const original = buttons; // these are the real buttons, never cloned
+      tabs.replaceChildren(...original);
+    }
+    groupMiddle = null;
   }
 
   function start() {
@@ -224,41 +277,11 @@ function setupTabScroller(tabs) {
     rafId = 0;
   }
 
-  // ---- manual interaction ----
-  let resumeTimer = 0;
-  let lastScrollLeft = tabs.scrollLeft;
-
-  function scheduleResume() {
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => {
-      last = performance.now();
-      lastScrollLeft = tabs.scrollLeft;
-      paused = false;
-    }, RESUME_DELAY);
-  }
-
-  function pauseNow() {
-    paused = true;
-    scheduleResume();
-  }
-
-  // Observe scroll to detect direction from manual input.
+  // ---- event listeners (attached once; behavior is gated by `active`) ----
   tabs.addEventListener("scroll", () => {
+    if (!active || wrapping) return;
     const dx = tabs.scrollLeft - lastScrollLeft;
     lastScrollLeft = tabs.scrollLeft;
-
-    const gw = groupWidth();
-    if (gw > 0) {
-      // If the user scrolled past the buffer zones, re-center them.
-      if (tabs.scrollLeft < gw * 0.5) {
-        tabs.scrollLeft += gw;
-        lastScrollLeft = tabs.scrollLeft;
-      } else if (tabs.scrollLeft > gw * 2.5) {
-        tabs.scrollLeft -= gw;
-        lastScrollLeft = tabs.scrollLeft;
-      }
-    }
-
     if (paused) {
       if (dx > 0.5) dir = 1;
       else if (dx < -0.5) dir = -1;
@@ -267,6 +290,7 @@ function setupTabScroller(tabs) {
   }, { passive: true });
 
   tabs.addEventListener("wheel", (e) => {
+    if (!active) return;
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       tabs.scrollLeft += e.deltaY;
@@ -274,11 +298,12 @@ function setupTabScroller(tabs) {
     pauseNow();
   }, { passive: false });
 
-  tabs.addEventListener("pointerdown", pauseNow, { passive: true });
-  tabs.addEventListener("touchstart", pauseNow, { passive: true });
+  tabs.addEventListener("pointerdown", () => { if (active) pauseNow(); }, { passive: true });
+  tabs.addEventListener("touchstart", () => { if (active) pauseNow(); }, { passive: true });
 
-  tabs.addEventListener("pointerenter", () => { paused = true; });
+  tabs.addEventListener("pointerenter", () => { if (active) paused = true; });
   tabs.addEventListener("pointerleave", () => {
+    if (!active) return;
     clearTimeout(resumeTimer);
     resumeTimer = setTimeout(() => {
       last = performance.now();
@@ -288,16 +313,29 @@ function setupTabScroller(tabs) {
   });
 
   document.addEventListener("visibilitychange", () => {
+    if (!active) return;
     if (document.hidden) stop(); else start();
   });
 
-  // Re-center on resize so the loop stays seamless.
+  // ---- resize: switch between static row and carousel as needed ----
+  function sync() {
+    const need = overflows();
+    if (need && !active) buildCarousel();
+    else if (!need && active) destroyCarousel();
+    else if (active) {
+      // Layout changed but still overflowing — re-center to keep loop seamless.
+      const gw = groupWidth();
+      if (gw > 0) jumpTo(gw);
+    }
+  }
+
   window.addEventListener("resize", () => {
-    centerOnMiddle();
-    lastScrollLeft = tabs.scrollLeft;
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(sync);
   });
 
-  start();
+  // Initial sync: wait a frame so fonts/layout are ready.
+  requestAnimationFrame(sync);
 }
 
 document.addEventListener("pointermove", e => {
