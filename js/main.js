@@ -68,7 +68,7 @@ function renderProjects() {
 
 function renderTimeline() {
   $("#timeline").append(...experience.map(e => h("div", { class: "tl-item" },
-    h("h3", null, e.title + " · " + e.org),
+    h("h3", null, e.title + " · ", e.orgUrl ? h("a", { href: e.orgUrl, target: "_blank", rel: "noopener" }, e.org) : e.org),
     e.meta ? h("div", { class: "tl-meta" }, e.meta) : null,
     h("ul", null, e.bullets.map(b => h("li", null, b))))));
 }
