@@ -166,6 +166,32 @@ h1 { font-size: clamp(36px, 6vw, 58px); letter-spacing: -.02em; margin-bottom: 1
 .viewer-tools button:active { transform: scale(.94); }
 .dg-note { margin-top: 12px; min-height: 48px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); font-size: 14px; }
 .dg-note b { color: var(--text); }
+.chatsky-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; }
+.chatsky-room { display: flex; flex-direction: column; min-width: 0; min-height: 520px; padding: 0; overflow: hidden; }
+.chatsky-room-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--panel2); }
+.chatsky-room-head > div { display: grid; gap: 3px; }
+.chatsky-status { color: var(--ok); font: 12px var(--mono); }
+.chatsky-messages { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 260px; max-height: 380px; overflow: auto; padding: 16px; }
+.chatsky-message { align-self: flex-start; max-width: min(88%, 460px); padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px 12px 12px 4px; background: var(--panel2); }
+.chatsky-message.is-mine { align-self: flex-end; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 12px 12px 4px 12px; }
+.chatsky-message-head { display: flex; align-items: baseline; gap: 10px; }
+.chatsky-message-head strong { font-size: 13px; }
+.chatsky-message-head time { color: var(--muted); font: 11px var(--mono); }
+.chatsky-message p { margin: 5px 0; overflow-wrap: anywhere; }
+.chatsky-quoted { margin-bottom: 7px; padding: 5px 8px; border-left: 2px solid var(--accent); color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chatsky-reply-btn { padding: 2px 0; border: 0; background: none; color: var(--accent); font: 12px var(--mono); cursor: pointer; }
+.chatsky-compose { display: grid; gap: 10px; padding: 12px; border-top: 1px solid var(--border); background: var(--panel2); }
+.chatsky-name-field { display: flex; align-items: center; gap: 10px; }
+.chatsky-name-field label { color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
+.chatsky-name-field input, .chatsky-input-row textarea { min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 13px var(--mono); }
+.chatsky-name-field input { width: 100%; }
+.chatsky-input-row { display: flex; align-items: flex-end; gap: 8px; }
+.chatsky-input-row textarea { flex: 1; resize: vertical; }
+.chatsky-presence h3 { margin-bottom: 10px; font-size: 15px; }
+.chatsky-presence { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+.chatsky-presence h3 { flex-basis: 100%; }
+.chatsky-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.chatsky-reply { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; color: var(--muted); font-size: 13px; }
 details.src { margin-top: 12px; }
 details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mono); }
 .dg-error { padding: 16px; color: var(--muted); }
@@ -220,6 +246,9 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .hero-grid, .demo-grid { grid-template-columns: 1fr; }
+  .chatsky-layout { grid-template-columns: minmax(0, 1fr); }
+  .chatsky-room { min-height: 480px; }
+  .chatsky-side { gap: 12px; }
   .emc-dashboard-demo, .dts-auth-demo { display: grid; gap: 16px; }
   .emc-dashboard-demo > .panel > .card-top { flex-wrap: wrap; }
   .emc-dashboard-demo > .panel > .card-top > :first-child { min-width: 0; flex: 1 1 180px; }
