@@ -246,6 +246,23 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .hero-grid, .demo-grid { grid-template-columns: 1fr; }
+  html { scroll-padding-top: 112px; }
+  .nav-in {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand jump theme" "links links links";
+    gap: 4px 10px; height: auto; padding-top: 8px; padding-bottom: 8px;
+  }
+  .brand { grid-area: brand; margin-right: 0; }
+  .links {
+    grid-area: links; display: flex; gap: 4px; overflow-x: auto; margin: 0 -20px;
+    padding: 2px 20px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { flex: 0 0 auto; padding: 5px 9px; font-size: 13px; white-space: nowrap; }
+  .kbd-btn { grid-area: jump; justify-self: end; }
+  .kbd-text { display: inline; }
+  #kbdHint { display: none; }
+  #themeBtn { grid-area: theme; }
   .chatsky-layout { grid-template-columns: minmax(0, 1fr); }
   .chatsky-room { min-height: 480px; }
   .chatsky-side { gap: 12px; }
@@ -253,8 +270,6 @@ details.src summary { cursor: pointer; color: var(--muted); font: 13px var(--mon
   .emc-dashboard-demo > .panel > .card-top { flex-wrap: wrap; }
   .emc-dashboard-demo > .panel > .card-top > :first-child { min-width: 0; flex: 1 1 180px; }
   .emc-dashboard-demo > .panel > .card-top > .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-  .links { display: none; }
-  .kbd-text { display: none; }
   .skill-row { grid-template-columns: 1fr; gap: 4px; }
   #repos .card-top { flex-wrap: wrap; }
   #repos .card-top h3 { min-width: 0; overflow-wrap: anywhere; }
