@@ -130,6 +130,45 @@ function setupMotion() {
   }), { rootMargin: "-45% 0px -50% 0px" });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 }
+
+function setupTabCarousel(tabs) {
+  const mobile = matchMedia("(max-width: 860px)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let direction = 1;
+  let paused = false;
+  let visible = false;
+
+  const advance = () => {
+    if (paused || !visible || document.hidden || !mobile.matches || reducedMotion.matches || tabs.scrollWidth <= tabs.clientWidth) return;
+    const buttons = [...tabs.children];
+    const current = buttons.reduce((closest, button, index) =>
+      Math.abs(button.offsetLeft - tabs.scrollLeft) < Math.abs(buttons[closest].offsetLeft - tabs.scrollLeft) ? index : closest, 0);
+    const maxScroll = tabs.scrollWidth - tabs.clientWidth;
+    let next = current + direction;
+    if (next < 0 || next >= buttons.length || buttons[next].offsetLeft > maxScroll) {
+      direction *= -1;
+      next = current + direction;
+    }
+    tabs.scrollTo({ left: Math.min(maxScroll, buttons[next].offsetLeft), behavior: "smooth" });
+  };
+
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.1 });
+  observer.observe(tabs);
+  const timer = setInterval(advance, 3200);
+  tabs.addEventListener("pointerenter", () => { paused = true; });
+  tabs.addEventListener("pointerleave", () => { paused = false; });
+  tabs.addEventListener("focusin", () => { paused = true; });
+  tabs.addEventListener("focusout", event => {
+    if (!tabs.contains(event.relatedTarget)) paused = false;
+  });
+  tabs.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+  tabs.addEventListener("touchend", () => { paused = false; }, { passive: true });
+  window.addEventListener("pagehide", () => {
+    clearInterval(timer);
+    observer.disconnect();
+  }, { once: true });
+}
+
 document.addEventListener("pointermove", e => {
   const card = e.target.closest?.(".card");
   if (!card) return;
@@ -141,6 +180,8 @@ document.addEventListener("pointermove", e => {
 renderHero(); renderSkills(); renderProjects(); renderTimeline(); renderContact();
 const demoUI = mountDemos();
 const diagramUI = mountDiagrams($("#diagramRoot"), diagrams, getTheme);
+setupTabCarousel($("#demoTabs"));
+setupTabCarousel($("#diagramRoot .tabs"));
 
 function setTheme(t) {
   const apply = () => {
