@@ -665,7 +665,7 @@ const commands = () => [
 ];
 const palette = createPalette(commands);
 $("#openPalette").addEventListener("click", palette.open);
-$("#themeBtn").addEventListener("click", toggleTheme);
+$("#theme-toggle").addEventListener("click", toggleTheme);
 $("#kbdHint").textContent = isMac ? "⌘ K" : "Ctrl K";
 $$(".kbd-inline").forEach(k => { k.textContent = isMac ? "⌘ K" : "Ctrl K"; });
 
