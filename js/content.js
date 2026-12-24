@@ -51,7 +51,10 @@ export const projects = [
     title: "Expense Tracker EMC", tag: "full stack", category: "Full stack",
     desc: "Full-stack expense tracker for managing expenses, budgets, recurring payments, and spending insights.",
     stack: ["Next.js", "Django REST Framework", "PostgreSQL", "TypeScript", "TanStack Query", "Tailwind CSS", "Docker"],
-    links: [{ label: "GitHub", url: "https://github.com/Darwin575/expense-tracker-emc" }],
+    links: [
+      { label: "Live Demo", url: "https://expense-tracker-emc.vercel.app" },
+      { label: "GitHub", url: "https://github.com/Darwin575/expense-tracker-emc" },
+    ],
   },
   {
     title: "Chatsky", tag: "real time", category: "Full stack",
