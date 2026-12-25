@@ -24,7 +24,7 @@ export const skills = [
   { group: "Desktop", items: ["Electron", "Windows Form"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Elasticsearch", "Pandas"] },
   { group: "AI & Vision", items: ["Gemini API", "Pydantic", "YOLO (Ultralytics)", "OpenCV", "Playwright"] },
-  { group: "Cloud & Hosting", items: ["Vercel", "Render", "Supabase"] },
+  { group: "Cloud & Hosting", items: ["Vercel", "Render", "Supabase", "Firebase"] },
   { group: "Tools", items: ["Docker", "Git", "Linux", "Postman", "Celery"] },
 ];
 
