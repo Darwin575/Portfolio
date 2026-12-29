@@ -187,12 +187,42 @@ const DATA = {
   ],
   "projects": [
     {
+      "name": "B2B Dental Lab Portal (MVP)",
+      "stack": "Vanilla JS (ES Modules) · Firebase Auth · Firestore v2 · Solo",
+      "links": [
+        {
+          "text": "Live Demo",
+          "url": "https://darwin575.github.io/b2b-dental-lab-portal/"
+        },
+        {
+          "text": "GitHub Repo",
+          "url": "https://github.com/Darwin575/b2b-dental-lab-portal"
+        }
+      ],
+      "bullets": [
+        [
+          "Serverless clinic and lab portal:",
+          " built a mobile-first intake and tracking portal supporting guest case submission, tracking-code lookup, role-aware dashboards, and a theme-aware dark/light UI across mobile browsers."
+        ],
+        [
+          "Case submission workflow:",
+          " implemented a multi-step wizard with local draft persistence, an FDI odontogram tooth selector, and scan/Rx file metadata handling."
+        ],
+        [
+          "Auth and access control:",
+          " added Google Sign-In with approved_emails authorization fallbacks across auth guards, clinic profile autofill, and dashboard queries so accounts without pre-seeded clinics records resolve cleanly; authored Firestore v2 security rules with owner- and email-scoped list access, admin controls, and guest-safe pending approval writes."
+        ]
+      ]
+    },
+    {
       "name": "Document Tracking System (Undergraduate Thesis, built for BJMP)",
       "stack": "PHP · MySQL · jQuery · Bootstrap · PDF.js · Solo",
-      "link": {
-        "text": "github.com/Darwin575/DTS",
-        "url": "https://github.com/Darwin575/DTS"
-      },
+      "links": [
+        {
+          "text": "github.com/Darwin575/DTS",
+          "url": "https://github.com/Darwin575/DTS"
+        }
+      ],
       "bullets": [
         [
           "End-to-end document workflow:",
@@ -207,10 +237,12 @@ const DATA = {
     {
       "name": "Chatsky",
       "stack": "Next.js · NestJS · Socket.io · Framer Motion · Solo",
-      "link": {
-        "text": "github.com/Darwin575/chatsky",
-        "url": "https://github.com/Darwin575/chatsky"
-      },
+      "links": [
+        {
+          "text": "github.com/Darwin575/chatsky",
+          "url": "https://github.com/Darwin575/chatsky"
+        }
+      ],
       "bullets": [
         [
           "Real-time anonymous chat app:",
@@ -221,10 +253,12 @@ const DATA = {
     {
       "name": "AI-Powered Intelligence Scraper",
       "stack": "Python · Playwright · Gemini 2.5 Flash · Pydantic · Asyncio · Solo",
-      "link": {
-        "text": "github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb",
-        "url": "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb"
-      },
+      "links": [
+        {
+          "text": "github.com/Darwin575/data_engineering_projects/scraper.ipynb",
+          "url": "https://github.com/Darwin575/data_engineering_projects/blob/main/scraper.ipynb"
+        }
+      ],
       "bullets": [
         [
           "Structured web data extraction:",
@@ -235,10 +269,16 @@ const DATA = {
     {
       "name": "Expense Tracker EMC",
       "stack": "Django REST Framework · React · Docker · Solo",
-      "link": {
-        "text": "github.com/Darwin575/expense-tracker-emc",
-        "url": "https://github.com/Darwin575/expense-tracker-emc"
-      },
+      "links": [
+        {
+          "text": "Live Demo",
+          "url": "https://expense-tracker-emc.vercel.app/auth/login"
+        },
+        {
+          "text": "github.com/Darwin575/expense-tracker-emc",
+          "url": "https://github.com/Darwin575/expense-tracker-emc"
+        }
+      ],
       "bullets": [
         [
           "Full-stack budgeting app:",
@@ -292,7 +332,8 @@ const builders = {
   skills: d => [heading("Skills"), ...d.skills.map(([l, v]) => h("div", { class: "sk" }, h("b", null, l), h("span", null, v)))],
   experience: d => [heading("Work Experience"), ...d.experience.flatMap(j => [rowHead(j.role, j.org, j.period), ...j.bullets.map(bullet)])],
   projects: d => [heading("Projects"), ...d.projects.flatMap(p => [
-    h("div", { class: "ph" }, h("b", null, p.name), h("i", null, "  ·  " + p.stack), p.link ? [h("i", null, "  ·  "), link(p.link)] : null),
+    h("div", { class: "ph" }, h("b", null, p.name), h("i", null, "  ·  " + p.stack),
+      p.links ? p.links.flatMap(l => [h("i", null, "  ·  "), link(l)]) : null),
     ...p.bullets.map(bullet)])],
   training: d => [heading("Training & Certification"), ...d.training.map(t => rowHead(t.title, t.org, t.date))],
   education: d => [heading("Education"),
