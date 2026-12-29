@@ -188,29 +188,25 @@ const DATA = {
   "projects": [
     {
       "name": "B2B Dental Lab Portal (MVP)",
-      "stack": "Vanilla JS (ES Modules) · Firebase Auth · Firestore v2 · Solo",
+      "stack": "Vanilla JS · Firebase Auth · Firestore v2 · Solo",
       "links": [
         {
           "text": "Live Demo",
           "url": "https://darwin575.github.io/b2b-dental-lab-portal/"
         },
         {
-          "text": "GitHub Repo",
+          "text": "github.com/Darwin575/b2b-dental-lab-portal",
           "url": "https://github.com/Darwin575/b2b-dental-lab-portal"
         }
       ],
       "bullets": [
         [
           "Serverless clinic and lab portal:",
-          " built a mobile-first intake and tracking portal supporting guest case submission, tracking-code lookup, role-aware dashboards, and a theme-aware dark/light UI across mobile browsers."
+          " mobile-first intake and tracking with guest case submission, tracking-code lookup, role-aware dashboards, and dark/light UI."
         ],
         [
-          "Case submission workflow:",
-          " implemented a multi-step wizard with local draft persistence, an FDI odontogram tooth selector, and scan/Rx file metadata handling."
-        ],
-        [
-          "Auth and access control:",
-          " added Google Sign-In with approved_emails authorization fallbacks across auth guards, clinic profile autofill, and dashboard queries so accounts without pre-seeded clinics records resolve cleanly; authored Firestore v2 security rules with owner- and email-scoped list access, admin controls, and guest-safe pending approval writes."
+          "Case wizard and access control:",
+          " multi-step submission with local draft recovery, FDI odontogram tooth selection, scan/Rx metadata; Google Sign-In with approved_emails fallbacks and Firestore v2 owner- and email-scoped rules."
         ]
       ]
     },
