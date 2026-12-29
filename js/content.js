@@ -42,6 +42,23 @@ export const projects = [
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/CV_projects/blob/main/Helmet_Detection.ipynb" }],
   },
   {
+    title: "Dental Lab Intake & Case Tracking Demo",
+    tag: "B2B prototype",
+    category: "Full stack",
+    desc: "Mobile-first B2B web prototype for dental laboratory case submission, guest reference tracking, and role-gated Firestore review flows with a phased roadmap for clinic accounts and digital Rx.",
+    stack: ["JavaScript", "Firebase Auth", "Firestore", "HTML", "CSS", "GitHub Pages"],
+    links: [
+      {
+        label: "Live Demo",
+        url: "https://darwin575.github.io/dental-lab-landing-demo/index.html",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Darwin575/dental-lab-landing-demo",
+      },
+    ],
+  },
+  {
     title: "Document Tracking System", tag: "undergraduate thesis", category: "Full stack",
     desc: "Secure document tracking and routing system with PDF annotation, digital signatures, QR-based tracking, and OTP authentication.",
     stack: ["PHP", "MySQL", "JavaScript", "jQuery", "Bootstrap", "LESS", "PDF.js", "TCPDF", "PHPMailer"],
