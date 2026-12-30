@@ -45,7 +45,7 @@ export const projects = [
     title: "Ambagan — GCash / Maya / Bank Split Calculator",
     tag: "fintech tool",
     category: "Full stack",
-    desc: "Bill splitter for Filipino group chats: upload your QR once and it generates a personal QR Ph code per person with their exact amount pre-filled, plus a live paid checklist on one short link. Payers enter their ref no. and mark themselves paid, with ₱10 InstaPay fee warnings for GCash/Maya senders. Built and deployed entirely from a mobile phone.",
+    desc: "A bill splitter that generates a personal QR Ph code per person with their amount pre-filled, plus a live paid checklist on one short link for group chats.",
     stack: ["JavaScript", "Cloudflare Pages", "Pages Functions", "Cloudflare D1", "QR Ph / EMVCo", "jsQR"],
     links: [
       {
