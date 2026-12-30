@@ -41,6 +41,17 @@ export const projects = [
     stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/CV_projects/blob/main/Helmet_Detection.ipynb" }],
   },
+    {
+    title: "Ambagan — GCash / Maya Split Calculator with QR",
+    tag: "fintech · QR Ph",
+    category: "Full stack",
+    desc: "Bill-splitting web app that generates per-person QR Ph codes with pre-filled amounts and a paid checklist stored in the share link. Zero backend: state is compressed into the URL, QR payloads are parsed and re-encoded client-side with CRC16 checksum.",
+    stack: ["JavaScript", "QR Ph (EMVCo)", "jsQR", "qrcode-generator", "lz-string", "HTML", "CSS", "Cloudflare Pages"],
+    links: [
+      { label: "Live Demo", url: "https://ambagan.pages.dev" },
+      { label: "GitHub", url: "https://github.com/Darwin575/ambagan" },
+    ],
+  },
   {
     title: "Dental Lab Intake & Case Tracking Demo",
     tag: "B2B prototype",
