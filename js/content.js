@@ -40,16 +40,22 @@ export const projects = [
     desc: "An end-to-end computer vision pipeline using YOLO11 to detect riders, license plates, and helmet compliance, enhanced with custom Albumentations preprocessing to improve generalization.",
     stack: ["YOLO11", "PyTorch", "Roboflow", "Albumentations", "OpenCV"],
     links: [{ label: "Notebook", url: "https://github.com/Darwin575/CV_projects/blob/main/Helmet_Detection.ipynb" }],
-  },
-    {
-    title: "Ambagan — GCash / Maya Split Calculator with QR",
-    tag: "fintech · QR Ph",
+  },  
+  {
+    title: "Ambagan — GCash / Maya / Bank Split Calculator",
+    tag: "fintech tool",
     category: "Full stack",
-    desc: "Bill-splitting web app that generates per-person QR Ph codes with pre-filled amounts and a paid checklist stored in the share link. Zero backend: state is compressed into the URL, QR payloads are parsed and re-encoded client-side with CRC16 checksum.",
-    stack: ["JavaScript", "QR Ph (EMVCo)", "jsQR", "qrcode-generator", "lz-string", "HTML", "CSS", "Cloudflare Pages"],
+    desc: "Bill splitter for Filipino group chats: upload your QR once and it generates a personal QR Ph code per person with their exact amount pre-filled, plus a live paid checklist on one short link. Payers enter their ref no. and mark themselves paid, with ₱10 InstaPay fee warnings for GCash/Maya senders. Built and deployed entirely from a mobile phone.",
+    stack: ["JavaScript", "Cloudflare Pages", "Pages Functions", "Cloudflare D1", "QR Ph / EMVCo", "jsQR"],
     links: [
-      { label: "Live Demo", url: "https://ambagan.pages.dev" },
-      { label: "GitHub", url: "https://github.com/Darwin575/ambagan" },
+      {
+        label: "Live Demo",
+        url: "https://ambagan.pages.dev",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Darwin575/ambagan",
+      },
     ],
   },
   {
